@@ -224,7 +224,9 @@ The `--json` output from `speedtest-go` includes `servers[0].dl_speed` and `.ul_
 
 ### Community Applications status
 
-The source code is public, the image is built and public, and the Unraid template is prepared. The app has been tested on an Unraid server, but is **not yet listed in Community Applications**. The maintainer can submit the repository URL at [Unraid Community Apps submission](https://ca.unraid.net/submit/new), choose **Validate** then **Scan**, and complete the review. Listing approval is managed by Unraid; an image published on GHCR is not automatically listed.
+Gibson's Broadband Monitor is listed in [Unraid Community Applications](https://ca.unraid.net/apps/gibsons-broadband-monitor-1yhfuhb0orqsor). Search the Apps tab for **Gibsons-Broadband-Monitor**. Catalogue text and screenshots may lag behind GitHub until Unraid's next catalogue refresh.
+
+Existing users can update through Unraid Docker's **Check for Updates**, keeping the existing `/data` mapping and other settings. Provider reports are available in v0.5.0 and later.
 
 The app is still a beta. Contributions, installation feedback and issue reports are welcome. Please include your app version and platform, and remove passwords or notification topic URLs from diagnostic details.
 
