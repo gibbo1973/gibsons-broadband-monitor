@@ -47,10 +47,10 @@ The distribution workflow checks metadata and Compose configuration, starts each
 ## TrueNAS SCALE
 
 Source package: `platforms/truenas/ix-dev/community/gibsons-broadband-monitor`.
-Official submission: [truenas/apps #6723](https://github.com/truenas/apps/pull/6723), currently a draft. App-request discussion: [#6725](https://github.com/truenas/apps/issues/6725), opened after the draft. Upstream workflows await maintainer approval.
+Official submission: [truenas/apps #6723](https://github.com/truenas/apps/pull/6723), ready for review following runtime testing on 28 November 2026. App-request discussion: [#6725](https://github.com/truenas/apps/issues/6725), opened after the draft. Upstream workflows await maintainer approval.
 Requires TrueNAS SCALE 24.10.2.2 or newer. During installation select dedicated persistent storage, a dashboard password and a stable session secret. Host traffic counters are optional and disabled by default.
 
-Official metadata and question schemas, library hash and two template/portal scenarios pass. Actual TrueNAS deployment, restart and persistence remain unverified. The expected icon CDN URL awaits maintainer upload from the source artwork linked in the PR.
+Official metadata and question schemas, library hash and two template/portal scenarios pass. Runtime tested on amd64 TrueNAS SCALE 25.10.0.1 in a disposable KVM VM using the exact submitted catalogue package. Both ixVolume and host-path installations reached healthy status, completed real speed tests and preserved history after TrueNAS-managed restarts. Verified catalogue/details/edit screens, Web UI launch, password login, saved settings, CSV export, optional read-only host counters and the application running as UID/GID 10001. Other SCALE releases were not runtime tested. The expected icon CDN URL awaits maintainer upload from the source artwork linked in the PR.
 
 ## Umbrel
 
@@ -58,7 +58,7 @@ Source package: `platforms/umbrel/gibsons-broadband-monitor`.
 Official submission: [getumbrel/umbrel-apps #6438](https://github.com/getumbrel/umbrel-apps/pull/6438), currently a draft. Synced with the current catalogue on 28 November 2026; GitHub reports no merge conflicts and the official PR lint passed.
 Uses port 8766, Umbrel authentication, a per-install app password and session secret, and dedicated persistent SQLite storage. The image is pinned to the public v0.4.1 multi-architecture index.
 
-Official lint with image checks passes with zero errors and three intentional warnings for the read-only host-counter mount, required startup capabilities and no-new-privileges setting; reasons are recorded in the PR. Installation, HTTPS, browser launch, restart and persistence through Umbrel's lifecycle remain unverified.
+Official lint with image checks passes with zero errors and three intentional warnings for the read-only host-counter mount, required startup capabilities and no-new-privileges setting; reasons are recorded in the PR. Fresh install, home-screen launch, generated-password login, real scheduled/manual speed tests and a platform-managed restart passed on amd64 umbrelOS 2.0.1 in a disposable KVM VM. History, settings and the signed-in session survived restart; settled logs show successful operation. HTTPS on port 8766 passed certificate verification against the test system's local CA and redirected to HTTPS app-auth. The final HTTPS browser workflow awaits manual acknowledgment of the local certificate warning; the submission remains a draft until this check is completed. arm64 and older Umbrel releases were not runtime tested.
 
 ## YunoHost
 
