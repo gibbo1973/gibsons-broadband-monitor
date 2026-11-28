@@ -203,5 +203,6 @@
   "Network interface saved": "Netzwerkschnittstelle gespeichert",
   "Could not save network interface: {reason}": "Netzwerkschnittstelle konnte nicht gespeichert werden: {reason}",
   "Could not load network usage: {reason}": "Netzwerknutzung konnte nicht geladen werden: {reason}",
-  "Unavailable": "Nicht verfügbar"
+  "Unavailable": "Nicht verfügbar",
+  "Provider report": "Bericht für den Anbieter"
 }

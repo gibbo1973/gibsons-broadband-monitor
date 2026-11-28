@@ -203,5 +203,6 @@
   "Network interface saved": "Netværksgrænseflade gemt",
   "Could not save network interface: {reason}": "Kunne ikke gemme netværksgrænseflade: {reason}",
   "Could not load network usage: {reason}": "Kunne ikke hente netværksforbrug: {reason}",
-  "Unavailable": "Ikke tilgængelig"
+  "Unavailable": "Ikke tilgængelig",
+  "Provider report": "Rapport til udbyderen"
 }

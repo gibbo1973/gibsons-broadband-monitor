@@ -203,5 +203,6 @@
   "Network interface saved",
   "Could not save network interface: {reason}",
   "Could not load network usage: {reason}",
-  "Unavailable"
+  "Unavailable",
+  "Provider report"
 ]

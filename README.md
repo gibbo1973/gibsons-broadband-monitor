@@ -1,24 +1,64 @@
 # Gibson's Broadband Monitor
 
+**See how your broadband performs over time - including when the connection fails.**
+
+A free, open-source monitor for your Unraid or Docker server. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
+
+[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades)
+
+[![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](assets/demo/gibsons-broadband-monitor-demo.mp4)
+
+**[Watch the 60-second demo](assets/demo/gibsons-broadband-monitor-demo.mp4)** · [View a sample provider report](assets/demo/provider-report-sample.pdf)
+
+*The demo and sample report use clearly labelled synthetic data. They illustrate the interface, not a real broadband connection.*
+
+## Why run it?
+
+- **Spot recurring slowdowns.** Compare recorded speeds across days, weeks and months.
+- **Keep a connection history.** Review detected outages alongside successful and failed speed tests.
+- **Have a clearer conversation with your provider.** Export a PDF summary, with dates, measured speeds and the limits of the observations.
+- **Keep control of your data.** Local history, CSV export and an optional dashboard password; no hosted monitoring subscription.
+- **Use your own language.** The dashboard supports 16 languages. Provider reports are currently in English.
+
+The monitor needs an always-on Docker host or supported server. Full speed tests use bandwidth. Measurements reflect the host and selected test server; they do not establish ISP fault. See [how outages are measured](#how-outages-are-measured).
+
 [![Docker Hub pulls](https://img.shields.io/docker/pulls/gibbo73/gibsons-broadband-monitor?label=Docker%20Hub%20pulls&logo=docker)](https://hub.docker.com/r/gibbo73/gibsons-broadband-monitor)
 [![GitHub Container Registry pulls](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2Fgibbo1973%2Fgibsons-broadband-monitor&query=downloadCount&label=GitHub%20GHCR%20pulls&logo=github&color=blue)](https://github.com/users/gibbo1973/packages/container/package/gibsons-broadband-monitor)
 
-*Pull counts are tracked separately for Docker Hub and GitHub Container Registry (GHCR). They include image downloads and updates, not unique users or active installations. Counts may be cached; the GHCR badge uses a third-party statistics service and may lag or be temporarily unavailable.*
 
-> [!IMPORTANT]
-> **Unraid startup error mentioning `/proc/1/net/dev`?** Go to **Docker → Gibson’s Broadband Monitor → Edit**. Edit the **Host Network Counters** path and select **Apply**.
->
-> - **Host Path** `/proc/1/net`
-> - **Container Path** `/host/proc/net`
-> - **Access Mode** Read Only
->
-> Keep your `/data` mapping to preserve your history. You can also remove the old counters mapping to get speed tests and outage tracking running while you leave Server Network Usage disabled. See the [upgrade guide](RELEASE_GUIDE.md#existing-unraid-container-update-the-network-counters-mount).
+*Image pulls include downloads and updates; they are not a count of unique users. Badges may be cached.*
 
-![Gibson's Broadband Monitor logo](app/static/brand.png)
+> **Project status:** Public beta. Test critical results against another reference and [report problems](https://github.com/gibbo1973/gibsons-broadband-monitor/issues). Platform catalogue submissions and approvals are tracked separately in the [platform guide](PLATFORMS.md).
 
-**Beautiful, lightweight, self-hosted broadband monitoring.** A simple Unraid/Docker dashboard with digital readings, smooth historical speed graphs, latency tracking, real connection checks, unlimited local history and CSV export.
+## Quick start with Docker
 
-> **Public beta:** The Docker image is published at `ghcr.io/gibbo1973/gibsons-broadband-monitor:latest` and has been tested on Unraid. Community Applications catalogue availability is managed separately by Unraid. This is early software; test speeds against another reference and report issues.
+On a trusted private network, run the published image:
+
+```sh
+docker run -d \
+  --name gibsons-broadband-monitor \
+  --restart unless-stopped \
+  -p 8765:8765 \
+  -v gibsons-broadband-data:/data \
+  -e TZ=Europe/London \
+  ghcr.io/gibbo1973/gibsons-broadband-monitor:latest
+```
+
+Open **http://YOUR-SERVER-IP:8765**. The first scheduled speed test starts shortly after startup, and history builds as observations are collected. Keep the data volume when updating.
+
+This starts speed testing, outage tracking and provider reports. Optional **Server Network Usage** also needs the read-only Linux host mount described [below](#server-network-usage-v040-beta1). Set a dashboard password and use HTTPS through a trusted reverse proxy before allowing remote access.
+
+## Broadband provider reports
+
+Open **Test history → Provider report** (or **Provider report** in the desktop sidebar), choose a period and select **Download provider report (PDF)**.
+
+- Last 7, 30, 90 or 365 days, all retained history, or custom UTC dates.
+- Successful/failed test counts, average/minimum/maximum speeds, latency and jitter.
+- Recorded connectivity-check percentage, observation dates and outage events.
+- Optional provider name, connection reference and notes, included in the PDF without saving them in the database.
+- Up to 100 recent speed attempts and 100 outage details; statistics include all matching observations.
+
+Reports are generated on your monitor, without a cloud report service. They are currently in English with Western European text support; other characters appear as `?`. Review the PDF before sharing it. Missing periods remain unknown, and the report neither proves ISP fault nor establishes compensation entitlement. [Report details](docs/provider-reports.md).
 
 ## What's included
 
@@ -33,7 +73,7 @@
 - **Server Network Usage:** full-size dashboard with downloaded/uploaded/total bytes, daily or monthly traffic graphs, month-to-date and observed daily averages, selected physical/bridge interface, and optional visual monthly usage warning; read-only host counter mount required
 - Optional **ntfy phone alerts** for connection outages, restorations and slow download speeds; queued while offline and sent on reconnection
 - SQLite storage in `/data`, with no automatic deletion
-- Recent test and outage tables; export all speed-test results as CSV
+- Broadband provider PDF reports, recent test/outage tables and full speed-test CSV export
 - Adjustable test interval and low-speed warning threshold from the UI
 - Optional password for dashboard access; no external account or analytics service
 - Dashboard and sign-in screen localized in **16 languages**, with automatic browser detection and a manual language selector
@@ -112,9 +152,19 @@ The **Network usage** tab uses the same dark navy layout as the rest of the dash
 - **Scope:** server network traffic (including SMB/NFS LAN file copies, Docker traffic and internet transfers), **not whole-home internet usage or an ISP billing meter**. For accurate totals, use **one** host interface; summing a bridge and its underlying physical interface can double-count traffic.
 - **Security:** the read-only mount exposes the host procfs network directory to the container. The app reads only its `dev` counters file. It requires no Docker socket, privilege escalation, host networking, router credentials or external account. Without the mount, the dashboard marks host-usage logging as unavailable.
 
-## Screenshots
+## Screenshots and demo
 
-Current overview screenshots are referenced by the Unraid Community Apps XML template. A new screenshot of the Network Usage tab can be added after the feature is deployed to a running Unraid server.
+The [60-second walkthrough](assets/demo/gibsons-broadband-monitor-demo.mp4) shows the actual dashboard with synthetic sample data, followed by the report workflow. No private network history is used.
+
+[Overview](assets/demo/overview.png) · [Test history](assets/demo/history.png) · [Outage history](assets/demo/outages.png) · [Report form](assets/demo/report.png)
+
+To run the same safe demonstration locally, install the project requirements and run:
+
+```sh
+python scripts/run-demo.py --data-dir /tmp/gibsons-demo-new --port 8876
+```
+
+Open http://127.0.0.1:8876. Choose a fresh data directory; the script refuses to overwrite an existing database. It does not run speed tests or send notifications. [Demo notes and captions](assets/demo/README.md).
 
 ## Docker Compose install
 
@@ -150,6 +200,18 @@ Each connectivity check attempts Google's `generate_204` HTTPS endpoint, then Cl
 
 The *ping* digital reading comes from the speedtest server and is different from the lightweight HTTPS probe response time. Tests use real traffic; frequent tests can consume a lot of data and temporarily affect other internet users. The recorded performance belongs to the selected third-party test server and can differ from the broadband line's nominal speed.
 
+## Troubleshooting and upgrades
+
+> [!IMPORTANT]
+> **Unraid startup error mentioning `/proc/1/net/dev`?** Go to **Docker → Gibson’s Broadband Monitor → Edit**. Edit the **Host Network Counters** path and select **Apply**.
+>
+> - **Host Path** `/proc/1/net`
+> - **Container Path** `/host/proc/net`
+> - **Access Mode** Read Only
+>
+> Keep your `/data` mapping to preserve your history. You can also remove the old counters mapping to get speed tests and outage tracking running while you leave Server Network Usage disabled. See the [upgrade guide](RELEASE_GUIDE.md#existing-unraid-container-update-the-network-counters-mount).
+
+
 ## Development & tests
 
 ```sh
@@ -164,7 +226,7 @@ The `--json` output from `speedtest-go` includes `servers[0].dl_speed` and `.ul_
 
 The source code is public, the image is built and public, and the Unraid template is prepared. The app has been tested on an Unraid server, but is **not yet listed in Community Applications**. The maintainer can submit the repository URL at [Unraid Community Apps submission](https://ca.unraid.net/submit/new), choose **Validate** then **Scan**, and complete the review. Listing approval is managed by Unraid; an image published on GHCR is not automatically listed.
 
-The app is still a beta. Planned features include optional notifications, richer reporting and data import. Contributions and issue reports are welcome.
+The app is still a beta. Contributions, installation feedback and issue reports are welcome. Please include your app version and platform, and remove passwords or notification topic URLs from diagnostic details.
 
 ## Credits and licences
 

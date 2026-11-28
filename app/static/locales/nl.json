@@ -203,5 +203,6 @@
   "Network interface saved": "Netwerkinterface opgeslagen",
   "Could not save network interface: {reason}": "Netwerkinterface kon niet worden opgeslagen: {reason}",
   "Could not load network usage: {reason}": "Netwerkgebruik kon niet worden geladen: {reason}",
-  "Unavailable": "Niet beschikbaar"
+  "Unavailable": "Niet beschikbaar",
+  "Provider report": "Rapport voor de provider"
 }

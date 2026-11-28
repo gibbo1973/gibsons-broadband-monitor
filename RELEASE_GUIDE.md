@@ -35,3 +35,7 @@ The first counter read establishes a baseline. Downloads/uploads appear as diffe
 - Community Apps catalogue review/blacklist status is managed by Unraid, separately from GitHub Docker builds.
 - Existing measurements are retained in `/data/monitor.sqlite3`; never delete the appdata mapping or its directory to perform an upgrade.
 - Do not expose this dashboard directly to the public internet without `DASHBOARD_PASSWORD` and a secure HTTPS reverse proxy.
+
+## v0.5.0 provider reports
+
+Update the container image and preserve `/data` and existing environment variables. Open Test history → Provider report to generate a local PDF. No new mount or account is needed for reports. Existing network-counter mount guidance still applies to optional Server Network Usage. Reports are currently in English.

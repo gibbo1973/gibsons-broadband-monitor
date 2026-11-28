@@ -203,5 +203,6 @@
   "Network interface saved": "Nätverksgränssnitt sparat",
   "Could not save network interface: {reason}": "Kunde inte spara nätverksgränssnitt: {reason}",
   "Could not load network usage: {reason}": "Kunde inte läsa nätverksanvändning: {reason}",
-  "Unavailable": "Inte tillgängligt"
+  "Unavailable": "Inte tillgängligt",
+  "Provider report": "Rapport till leverantören"
 }

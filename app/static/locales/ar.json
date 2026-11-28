@@ -203,5 +203,6 @@
   "Network interface saved": "تم حفظ واجهة الشبكة",
   "Could not save network interface: {reason}": "تعذّر حفظ واجهة الشبكة: {reason}",
   "Could not load network usage: {reason}": "تعذّر تحميل استخدام الشبكة: {reason}",
-  "Unavailable": "غير متاح"
+  "Unavailable": "غير متاح",
+  "Provider report": "تقرير لمزوّد الخدمة"
 }

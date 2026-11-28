@@ -203,5 +203,6 @@
   "Network interface saved": "ネットワークインターフェースを保存しました",
   "Could not save network interface: {reason}": "ネットワークインターフェースを保存できません：{reason}",
   "Could not load network usage: {reason}": "ネットワーク使用量を読み込めません：{reason}",
-  "Unavailable": "利用できません"
+  "Unavailable": "利用できません",
+  "Provider report": "プロバイダー向けレポート"
 }

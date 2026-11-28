@@ -203,5 +203,6 @@
   "Network interface saved": "Nettverksgrensesnitt lagret",
   "Could not save network interface: {reason}": "Kunne ikke lagre nettverksgrensesnitt: {reason}",
   "Could not load network usage: {reason}": "Kunne ikke laste nettverksbruk: {reason}",
-  "Unavailable": "Ikke tilgjengelig"
+  "Unavailable": "Ikke tilgjengelig",
+  "Provider report": "Rapport til leverandøren"
 }

@@ -203,5 +203,6 @@
   "Network interface saved": "Zapisano interfejs sieciowy",
   "Could not save network interface: {reason}": "Nie można zapisać interfejsu sieciowego: {reason}",
   "Could not load network usage: {reason}": "Nie można wczytać użycia sieci: {reason}",
-  "Unavailable": "Niedostępne"
+  "Unavailable": "Niedostępne",
+  "Provider report": "Raport dla dostawcy"
 }

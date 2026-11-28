@@ -203,5 +203,6 @@
   "Network interface saved": "Interfaccia di rete salvata",
   "Could not save network interface: {reason}": "Impossibile salvare l’interfaccia di rete: {reason}",
   "Could not load network usage: {reason}": "Impossibile caricare l’utilizzo della rete: {reason}",
-  "Unavailable": "Non disponibile"
+  "Unavailable": "Non disponibile",
+  "Provider report": "Report per il fornitore"
 }

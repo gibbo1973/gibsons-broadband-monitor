@@ -11,6 +11,7 @@ import json
 import logging
 import os
 import re
+import secrets
 import sqlite3
 import subprocess
 import threading
@@ -26,8 +27,9 @@ from urllib.parse import urlsplit
 from flask import Flask, Response, jsonify, redirect, render_template, request, session, url_for
 
 from . import network as network_usage
+from . import report as provider_report
 
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
 DB_PATH = DATA_DIR / "monitor.sqlite3"
 PORT = int(os.getenv("PORT", "8765"))
@@ -548,7 +550,46 @@ def logout():
 @app.get("/")
 @protected
 def index():
-    return render_template("index.html", version=VERSION)
+    return render_template("index.html", version=VERSION, demo=app.config.get("DEMO_DATA", False))
+
+
+@app.route("/report", methods=["GET", "POST"])
+@protected
+def broadband_report():
+    request.max_content_length = 16384
+    if "report_token" not in session:
+        session["report_token"] = secrets.token_hex(32)
+    error = None
+    values = request.form if request.method == "POST" else {}
+    if request.method == "POST":
+        token = request.form.get("token", "")
+        if not hmac.compare_digest(token.encode("utf-8"), session["report_token"].encode("utf-8")):
+            return "Your report form expired. Reload the page and try again.", 403
+        try:
+            with db() as con:
+                con.execute("BEGIN")
+                data = provider_report.collect(
+                    con, request.form.get("period", "30d"),
+                    request.form.get("start", ""), request.form.get("end", ""),
+                )
+            content = provider_report.pdf(
+                data, provider=provider_report.clean(request.form.get("provider", ""), 120),
+                label=provider_report.clean(request.form.get("label", ""), 120),
+                notes=provider_report.clean(request.form.get("notes", ""), 1500), version=VERSION,
+                demo=app.config.get("DEMO_DATA", False),
+            )
+            return Response(content, mimetype="application/pdf", headers={
+                "Content-Disposition": "attachment; filename=gibsons-broadband-provider-report.pdf",
+                "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+            })
+        except ValueError as exc:
+            error = str(exc)
+    response = app.make_response((render_template(
+        "report.html", token=session["report_token"], error=error, values=values,
+        today=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+    ), 400 if error else 200))
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.get("/health")

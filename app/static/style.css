@@ -79,3 +79,5 @@ html[dir="rtl"] .metric-reading,html[dir="rtl"] .stat-value {direction:ltr;justi
 
 /* Never extrapolate a daily rate from the first few minutes of host traffic. */
 .network-quick-stats #network-daily.is-pending{font-size:12px;color:#8fa5bc;font-weight:650;letter-spacing:0}
+
+.history-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}

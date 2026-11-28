@@ -9,6 +9,7 @@
   <title>Gibson's Broadband Monitor</title>
 </head>
 <body>
+{% if demo %}<div style="position:fixed;bottom:14px;right:20px;z-index:1000;background:#f7d36b;color:#182030;padding:8px 14px;border-radius:8px;font:700 12px system-ui;box-shadow:0 3px 18px #0008">DEMO · SYNTHETIC SAMPLE DATA</div>{% endif %}
 <div class="shell">
   <aside class="sidebar" aria-label="Main navigation">
     <a href="/" class="brand">
@@ -25,6 +26,7 @@
     <div class="nav-label nav-label-tools">TOOLS</div>
     <nav>
       <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      <a class="nav-item" href="/report"><span class="nav-icon">▤</span>Provider report</a>
       <a class="nav-item" href="/api/export.csv"><span class="nav-icon">⇩</span>Export CSV</a>
     </nav>
     <div class="sidebar-footer"><div class="subtle-dot"></div> Local monitoring <br><span>v{{ version }}</span></div>
@@ -97,7 +99,7 @@
         <div class="footer-note">GIBSON'S BROADBAND MONITOR <span>•</span> PRIVATE BY DESIGN <span>•</span> DATA STAYS ON YOUR SERVER</div>
       </section>
 
-      <section class="view" id="view-history"><div class="hero-heading"><div><p class="eyebrow">YOUR RESULTS</p><h1>Test history<span class="heading-spark">.</span></h1><p class="intro">Every recorded result, including failed tests.</p></div><a class="action-btn action-link" href="/api/export.csv">⇩ &nbsp;Export CSV</a></div><article class="chart-card table-card"><div class="table-scroll"><table><thead><tr><th>TESTED</th><th>DOWNLOAD</th><th>UPLOAD</th><th>LATENCY</th><th>SERVER</th><th>RESULT</th></tr></thead><tbody id="results-table"><tr><td colspan="6">Loading results…</td></tr></tbody></table></div><p class="table-caption">Latest 100 results · CSV export includes all results</p></article></section>
+      <section class="view" id="view-history"><div class="hero-heading"><div><p class="eyebrow">YOUR RESULTS</p><h1>Test history<span class="heading-spark">.</span></h1><p class="intro">Every recorded result, including failed tests.</p></div><div class="history-actions"><a class="ghost-btn action-link" href="/report">Provider report</a> <a class="action-btn action-link" href="/api/export.csv">⇩ &nbsp;Export CSV</a></div></div><article class="chart-card table-card"><div class="table-scroll"><table><thead><tr><th>TESTED</th><th>DOWNLOAD</th><th>UPLOAD</th><th>LATENCY</th><th>SERVER</th><th>RESULT</th></tr></thead><tbody id="results-table"><tr><td colspan="6">Loading results…</td></tr></tbody></table></div><p class="table-caption">Latest 100 results · CSV export includes all results</p></article></section>
 
       <section class="view" id="view-network">
         <div class="hero-heading">
