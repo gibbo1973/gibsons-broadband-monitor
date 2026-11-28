@@ -7,12 +7,13 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/gibbo1973/gibsons-broadband-monitor/issues</Support>
   <Project>https://github.com/gibbo1973/gibsons-broadband-monitor</Project>
-  <Overview>Gibson's Broadband Monitor is a self-hosted internet speed and reliability monitor with a modern dashboard available in 16 languages. Features include automatic browser-language detection, scheduled speed testing, historical graphs, 24-hour to all-time statistics, host network data usage logging with daily charts and an optional monthly warning level, outage tracking and optional phone notifications. Existing Unraid installs using the old /proc/1/net/dev path should update it once in Docker Edit. Set the host path to /proc/1/net, the container path to /host/proc/net and access to Read Only. Keep the existing /data mapping to preserve history.</Overview>
+  <Overview>See how your broadband performs over time, including when the connection fails. Gibson's Broadband Monitor is a free, open-source Unraid and Docker dashboard with scheduled speed tests, historical graphs, outage tracking and locally generated broadband provider PDF reports. Choose a report period, add optional notes and download a summary to discuss with your provider. Your monitoring history stays on your server; no cloud account or monitoring subscription is required. Dashboard: 16 languages. Provider reports: English. Watch the 60-second demo in the app details.</Overview>
   <Beta>true</Beta>
   <Changes>## v0.5.0 Broadband provider reports
 - Download locally generated PDF reports with speeds, checks and outage history.
 - Choose rolling periods or custom UTC dates and add optional provider notes.
 - Reports describe measurement limits and preserve unknown gaps.
+- New 60-second captioned demo, sample PDF and refreshed sample-data screenshots.
 
 ## v0.4.1 Unraid startup fix
 
@@ -21,17 +22,37 @@ If an existing container fails to start with a `/proc/1/net/dev` mount error, op
 New installs already use the corrected paths.</Changes>
   <License>MIT</License>
   <ReadMe>https://github.com/gibbo1973/gibsons-broadband-monitor/blob/main/README.md</ReadMe>
-  <ExtraSearchTerms>speedtest broadband internet speed connection monitoring uptime outage latency graphs statistics multilingual multi-language translations notifications alerts server network usage data bandwidth traffic bytes rx tx</ExtraSearchTerms>
+  <ExtraSearchTerms>speedtest broadband internet speed connection monitoring uptime outage latency jitter graphs statistics multilingual translations notifications alerts server network usage bandwidth traffic provider ISP PDF report evidence history export</ExtraSearchTerms>
   <Category>Network:Other</Category>
   <TemplateURL>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/unraid/gibsons-broadband-monitor.xml</TemplateURL>
   <WebUI>http://[IP]:[PORT:8765]/</WebUI>
   <Icon>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/app/static/icon.png</Icon>
-  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/Image%2015-11-2026%20at%2017.29.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/Image%2015-11-2026%20at%2017.30.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/Image%2015-11-2026%20at%2018.20.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/Image%2015-11-2026%20at%2018.21.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/overview.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/speed-history.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/outages.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/report.png</Screenshot>
+  <Video>https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4</Video>
   <ExtraParams>--security-opt=no-new-privileges --cap-drop=ALL --cap-add=CHOWN --cap-add=SETUID --cap-add=SETGID</ExtraParams>
-  <Description>Existing Unraid installs using the old /proc/1/net/dev path should update it once in Docker Edit. Set the host path to /proc/1/net, the container path to /host/proc/net and access to Read Only. Keep the existing /data mapping to preserve history. Self-hosted broadband monitoring for Unraid and Docker. The dashboard supports 16 languages, including Japanese, Simplified and Traditional Chinese, Swedish and major European languages, with automatic browser-language detection and manual selection. Includes scheduled download/upload/latency tests, interactive history charts, selectable 24-hour, weekly, monthly, yearly and all-time speed/latency statistics and uptime/outage totals, uptime and outage logs, CSV export, and optional ntfy notifications for outages, recovery and low speeds. A dedicated Server Network Usage page records receive/transmit byte totals on a selected host interface, displays volume charts for 24h through all time, CSV exports and monthly usage warnings. Requires the host network directory mounted read-only. Measurements remain in local persistent SQLite storage; no cloud account required. Beta release.</Description>
+  <Description>Gibson's Broadband Monitor records measured download and upload speeds, latency, jitter and connection availability on your own Unraid or Docker server.
+
+NEW IN v0.5.0: BROADBAND PROVIDER REPORTS
+Open Test history &gt; Provider report, select a rolling period, all retained history or custom UTC dates, and download a locally generated PDF. Includes average/minimum/maximum measurements, successful and failed test counts, connectivity-check statistics and recorded outage events. Add an optional provider name, connection reference and notes without saving those fields in the database. Reports are currently in English with Western European text support.
+
+ALSO INCLUDED
+Scheduled speed tests, historical charts, 24-hour through all-time statistics, CSV exports, optional ntfy phone notifications, and a dashboard in 16 languages with automatic browser-language detection. Server Network Usage records traffic on one selected host interface, with volume charts, CSV export and an optional monthly warning level. This is server traffic, not whole-home broadband usage.
+
+DEMO AND DOCUMENTATION
+60-second captioned demo: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4
+Sample provider report: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Provider-Report-SAMPLE.pdf
+The demo and new report screenshots use clearly labelled synthetic sample data.
+
+EXISTING USERS
+Update the container normally and keep the existing /data mapping to preserve history. Reports need no extra account or mount. If upgrading from the old network-counter mapping, set host /proc/1/net to container /host/proc/net, Read Only. See the upgrade guide on GitHub.
+
+MEASUREMENT NOTES
+Speed tests use real bandwidth. Results reflect the monitor host and selected test server. Missing observations remain unknown; connectivity-check percentage is not continuous uptime. Reports aid troubleshooting and do not establish ISP fault or compensation entitlement. If broadband is unavailable, configured phone alerts are queued until connectivity returns.
+
+Free and open source under the MIT licence. Public beta; feedback and issue reports are welcome.</Description>
   <Config Name="Web Interface" Target="8765" Default="8765" Mode="tcp" Description="Dashboard port" Type="Port" Display="always" Required="true" Mask="false">8765</Config>
   <Config Name="Persistent Data" Target="/data" Default="/mnt/user/appdata/gibsons-broadband-monitor" Mode="rw" Description="SQLite database and local records" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/gibsons-broadband-monitor</Config>
   <Config Name="Host Network Counters (read only)" Target="/host/proc/net" Default="/proc/1/net" Mode="ro" Description="Read-only host network directory providing interface RX/TX counters while retaining Docker bridge mode." Type="Path" Display="always" Required="true" Mask="false">/proc/1/net</Config>
