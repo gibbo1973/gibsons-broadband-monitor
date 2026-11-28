@@ -4,7 +4,7 @@
 
 A free, open-source monitor for your Unraid or Docker server. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
 
-[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades)
+[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
 
 [![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](assets/demo/gibsons-broadband-monitor-demo.mp4)
 
@@ -199,6 +199,12 @@ UI changes are saved in SQLite and override the initial defaults. An already sch
 Each connectivity check attempts Google's `generate_204` HTTPS endpoint, then Cloudflare's diagnostic endpoint. If **both** are unreachable, that probe fails. Two consecutive failures open an outage event, and two consecutive successes close it. This reduces false alarms but isn't proof that your ISP itself was at fault: DNS, upstream services, or the monitor's host may be responsible.
 
 The *ping* digital reading comes from the speedtest server and is different from the lightweight HTTPS probe response time. Tests use real traffic; frequent tests can consume a lot of data and temporarily affect other internet users. The recorded performance belongs to the selected third-party test server and can differ from the broadband line's nominal speed.
+
+## Support and feedback
+
+For installation help, questions and discussion, visit the [Gibson's Broadband Monitor support topic on the Unraid forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/).
+
+For reproducible bugs or feature requests, [open a GitHub issue](https://github.com/gibbo1973/gibsons-broadband-monitor/issues). Include your app version and platform, and remove passwords, notification topic URLs and other private information from screenshots or diagnostics.
 
 ## Troubleshooting and upgrades
 

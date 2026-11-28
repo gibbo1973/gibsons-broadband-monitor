@@ -5,7 +5,7 @@
   <Registry>https://ghcr.io</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/gibbo1973/gibsons-broadband-monitor/issues</Support>
+  <Support>https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/</Support>
   <Project>https://github.com/gibbo1973/gibsons-broadband-monitor</Project>
   <Overview>See how your broadband performs over time, including when the connection fails. Gibson's Broadband Monitor is a free, open-source Unraid and Docker dashboard with scheduled speed tests, historical graphs, outage tracking and locally generated broadband provider PDF reports. Choose a report period, add optional notes and download a summary to discuss with your provider. Your monitoring history stays on your server; no cloud account or monitoring subscription is required. Dashboard: 16 languages. Provider reports: English. Watch the 60-second demo in the app details.</Overview>
   <Beta>true</Beta>
@@ -40,6 +40,10 @@ Open Test history &gt; Provider report, select a rolling period, all retained hi
 
 ALSO INCLUDED
 Scheduled speed tests, historical charts, 24-hour through all-time statistics, CSV exports, optional ntfy phone notifications, and a dashboard in 16 languages with automatic browser-language detection. Server Network Usage records traffic on one selected host interface, with volume charts, CSV export and an optional monthly warning level. This is server traffic, not whole-home broadband usage.
+
+SUPPORT
+Unraid support forum: https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/
+Bug reports: https://github.com/gibbo1973/gibsons-broadband-monitor/issues
 
 DEMO AND DOCUMENTATION
 60-second captioned demo: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4
