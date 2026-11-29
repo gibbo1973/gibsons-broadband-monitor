@@ -7,7 +7,7 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/</Support>
   <Project>https://github.com/gibbo1973/gibsons-broadband-monitor</Project>
-  <Overview>See how your broadband performs over time, including when the connection fails. Gibson's Broadband Monitor is a free, open-source Unraid and Docker dashboard with scheduled speed tests, historical graphs, outage tracking and locally generated broadband provider PDF reports. Choose a report period, add optional notes and download a summary to discuss with your provider. Your monitoring history stays on your server; no cloud account or monitoring subscription is required. Dashboard: 16 languages. Provider reports: English. Watch the 60-second demo in the app details.</Overview>
+  <Overview>See how your broadband performs over time, including when the connection fails. Gibson's Broadband Monitor is a free, open-source Unraid and Docker dashboard with scheduled speed tests, historical graphs, outage tracking and locally generated broadband provider PDF reports. Choose a report period, add optional notes and download a summary to discuss with your provider. Your monitoring history stays on your server; no cloud account or monitoring subscription is required. Dashboard: 16 languages. Provider reports: English. Watch the narrated demo in the app details.</Overview>
   <Beta>true</Beta>
   <Changes>## v0.5.0 Broadband provider reports
 - Download locally generated PDF reports with speeds, checks and outage history.
@@ -31,7 +31,7 @@ New installs already use the corrected paths.</Changes>
   <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/speed-history.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/outages.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/gibbo1973/gibsons-broadband-monitor/main/assets/demo/report.png</Screenshot>
-  <Video>https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4</Video>
+  <Video>https://www.youtube.com/watch?v=gEYj44pg4nI</Video>
   <ExtraParams>--security-opt=no-new-privileges --cap-drop=ALL --cap-add=CHOWN --cap-add=SETUID --cap-add=SETGID</ExtraParams>
   <Description>Gibson's Broadband Monitor records measured download and upload speeds, latency, jitter and connection availability on your own Unraid or Docker server.
 
@@ -46,7 +46,9 @@ Unraid support forum: https://forums.unraid.net/topic/201461-gibsons-broadband-m
 Bug reports: https://github.com/gibbo1973/gibsons-broadband-monitor/issues
 
 DEMO AND DOCUMENTATION
-60-second captioned demo: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4
+Narrated demo (56 seconds): https://www.youtube.com/watch?v=gEYj44pg4nI
+AI-generated narration uses HeyGen's Joanna voice.
+Original silent demo: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4
 Sample provider report: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Provider-Report-SAMPLE.pdf
 The demo and new report screenshots use clearly labelled synthetic sample data.
 
