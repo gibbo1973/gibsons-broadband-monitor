@@ -6,7 +6,7 @@ const t = (message, args) => window.GBM_I18N.t(message, args);
 const locale = () => window.GBM_I18N.locale;
 const state = {period:'7d', statsPeriod:'30d', networkPeriod:'30d', history:[], status:null, view:'overview', charts:{}, networkData:[], networkHits:[], networkSelectorSignature:''};
 const palette = {download:'#35d4fa', upload:'#50edac', ping:'#c29cff'};
-const number = (n, digits=1) => n == null || !Number.isFinite(Number(n)) ? '—' : Number(n).toFixed(digits);
+const number = (n, digits=1) => n == null || !Number.isFinite(Number(n)) ? '—' : new Intl.NumberFormat(locale(), {minimumFractionDigits:digits, maximumFractionDigits:digits}).format(Number(n));
 const formatDate = (value, options={dateStyle:'medium',timeStyle:'short'}) => {
   if (!value) return '—';
   const date = new Date(value); return Number.isNaN(+date) ? '—' : date.toLocaleString(locale(),options);
@@ -105,7 +105,7 @@ function drawChart(chart){
   ctx.save();ctx.strokeStyle='#243c54';ctx.fillStyle='#7791aa';ctx.lineWidth=1;ctx.font='10px system-ui,sans-serif';ctx.textAlign='right';
   for(let i=0;i<=4;i++){
     const y=box.top+(box.bottom-box.top)*(i/4);ctx.setLineDash([2,6]);ctx.beginPath();ctx.moveTo(box.left,y);ctx.lineTo(box.right,y);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillText((top*(1-i/4)).toFixed(top>50?0:1),box.left-9,y+3);
+    ctx.fillText(number(top*(1-i/4),top>50?0:1),box.left-9,y+3);
   }
   ctx.textAlign='center';
   for(let i=0;i<=4;i++){
@@ -353,7 +353,7 @@ async function loadNetworkUsage(){
       ?t('No monthly warning level set.')
       :proportion>=1
       ?t('Monthly limit reached: {used} of {limit} GB',{used:networkAmount(data.month_total_bytes).value+' '+networkAmount(data.month_total_bytes).unit,limit})
-      :t('{percent}% of your {limit} GB monthly warning level',{percent:(proportion*100).toFixed(1),limit});
+      :t('{percent}% of your {limit} GB monthly warning level',{percent:number(proportion*100),limit});
     drawNetworkChart();
   }catch(error){toast(t('Could not load network usage: {reason}',{reason:error.message}))}
 }

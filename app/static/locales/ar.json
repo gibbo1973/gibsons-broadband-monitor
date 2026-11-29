@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "تعذّر حفظ واجهة الشبكة: {reason}",
   "Could not load network usage: {reason}": "تعذّر تحميل استخدام الشبكة: {reason}",
   "Unavailable": "غير متاح",
-  "Provider report": "تقرير لمزوّد الخدمة"
+  "Provider report": "تقرير لمزوّد الخدمة",
+  "MONITOR": "المراقبة",
+  "TOOLS": "الأدوات",
+  "Usage": "الاستخدام",
+  ", then apply the container settings. Your existing data remains intact.": "، ثم طبّق إعدادات الحاوية. ستبقى بياناتك الحالية محفوظة.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "عرض توضيحي · بيانات افتراضية",
+  "7D": "7 أيام",
+  "30D": "30 يومًا",
+  "90D": "90 يومًا",
+  "1Y": "سنة"
 }

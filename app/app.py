@@ -30,7 +30,7 @@ from . import network as network_usage
 from . import report as provider_report
 from .report_i18n import LANGUAGES as REPORT_LANGUAGES, translate as report_translate
 
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
 DB_PATH = DATA_DIR / "monitor.sqlite3"
 PORT = int(os.getenv("PORT", "8765"))

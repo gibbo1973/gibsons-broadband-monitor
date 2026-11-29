@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Impossible d’enregistrer l’interface réseau : {reason}",
   "Could not load network usage: {reason}": "Impossible de charger l’utilisation réseau : {reason}",
   "Unavailable": "Indisponible",
-  "Provider report": "Rapport pour le fournisseur"
+  "Provider report": "Rapport pour le fournisseur",
+  "MONITOR": "SURVEILLANCE",
+  "TOOLS": "OUTILS",
+  "Usage": "Utilisation",
+  ", then apply the container settings. Your existing data remains intact.": ", puis appliquez les réglages du conteneur. Vos données existantes sont conservées.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DÉMO · DONNÉES FICTIVES",
+  "7D": "7J",
+  "30D": "30J",
+  "90D": "90J",
+  "1Y": "1A"
 }

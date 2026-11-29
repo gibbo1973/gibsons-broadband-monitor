@@ -1,4 +1,5 @@
 """Validate shipped interface translations without network or external services."""
+from html.parser import HTMLParser
 import json
 import re
 import unittest
@@ -44,6 +45,19 @@ class LocalisationTests(unittest.TestCase):
         for path in sorted(LOCALES.glob("*.json")):
             with self.subTest(path=path.name):
                 path.read_bytes().decode("utf-8")
+
+    def test_dashboard_display_text_has_translation_keys(self):
+        texts = set()
+        class VisibleText(HTMLParser):
+            def handle_data(self, data):
+                text = data.strip()
+                if text and re.search('[A-Za-z]', text) and '{{' not in text and '{%' not in text:
+                    texts.add(text)
+        VisibleText().feed((ROOT / 'app/templates/index.html').read_text())
+        technical = {"GIBSON'S", "BROADBAND MONITOR", "GIBSON'S BROADBAND MONITOR",
+                     "Gibson's Broadband Monitor", "DASHBOARD_PASSWORD", '/proc/1/net',
+                     '/host/proc/net', 'Mbps', 'ms', 'GB', '24H', '30s'}
+        self.assertEqual(texts - set(self.keys) - technical, set())
 
 
 if __name__ == "__main__":

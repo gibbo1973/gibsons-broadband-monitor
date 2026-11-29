@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(projectRoot, 'app/static/app.js'), 'utf8');
 
-test('dashboard loads, fetches live data and registers navigation clicks', async () => {
+for (const language of ['en','fr','de','es']) test('dashboard navigation and number formatting: ' + language, async () => {
   const elements = new Map();
   const calls = [];
   const documentHandlers = new Map();
@@ -76,7 +76,7 @@ test('dashboard loads, fetches live data and registers navigation clicks', async
   };
   const window = {
     GBM_I18N: {
-      locale: 'en',
+      locale: language,
       async init() {},
       t(message, values = {}) {
         return message.replace(/\{([a-z]+)\}/gi, (match, key) => String(values[key] ?? match));
@@ -146,7 +146,7 @@ test('dashboard loads, fetches live data and registers navigation clicks', async
   await new Promise(resolve => setImmediate(resolve));
   assert.ok(calls.includes('/api/statistics?period=1y'));
   assert.equal(getElement('stats-test-count').textContent, '12 successful tests in selected period');
-  assert.equal(getElement('uptime').textContent, '99.50');
+  assert.equal(getElement('uptime').textContent, new Intl.NumberFormat(language,{minimumFractionDigits:2,maximumFractionDigits:2}).format(99.5));
   assert.equal(getElement('outages-count').textContent, '3');
   assert.equal(getElement('uptime-period-label').textContent, '· LAST YEAR');
   assert.ok(statsButtons[4].classList.contains('selected'));
@@ -156,9 +156,9 @@ test('dashboard loads, fetches live data and registers navigation clicks', async
   assert.ok(getElement('view-network').classList.contains('visible'));
   assert.ok(calls.includes('/api/network/usage?period=30d'));
   assert.equal(getElement('network-active-interface').textContent, 'Monitoring br0');
-  assert.equal(getElement('network-total').textContent, '3.00');
+  assert.equal(getElement('network-total').textContent, new Intl.NumberFormat(language,{minimumFractionDigits:2,maximumFractionDigits:2}).format(3));
   assert.equal(getElement('network-total-unit').textContent, 'GB');
-  assert.equal(getElement('network-month').textContent, '3.00');
+  assert.equal(getElement('network-month').textContent, new Intl.NumberFormat(language,{minimumFractionDigits:2,maximumFractionDigits:2}).format(3));
   assert.equal(getElement('network-daily').textContent, 'Collecting statistics...');
   networkButtons[4].click();
   await new Promise(resolve => setImmediate(resolve));

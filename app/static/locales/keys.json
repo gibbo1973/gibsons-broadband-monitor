@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}",
   "Could not load network usage: {reason}",
   "Unavailable",
-  "Provider report"
+  "Provider report",
+  "MONITOR",
+  "TOOLS",
+  "Usage",
+  ", then apply the container settings. Your existing data remains intact.",
+  "DEMO · SYNTHETIC SAMPLE DATA",
+  "7D",
+  "30D",
+  "90D",
+  "1Y"
 ]

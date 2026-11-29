@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Nie można zapisać interfejsu sieciowego: {reason}",
   "Could not load network usage: {reason}": "Nie można wczytać użycia sieci: {reason}",
   "Unavailable": "Niedostępne",
-  "Provider report": "Raport dla dostawcy"
+  "Provider report": "Raport dla dostawcy",
+  "MONITOR": "MONITOR",
+  "TOOLS": "NARZĘDZIA",
+  "Usage": "Użycie",
+  ", then apply the container settings. Your existing data remains intact.": ", a następnie zastosuj ustawienia kontenera. Istniejące dane pozostaną nienaruszone.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DEMO · DANE FIKCYJNE",
+  "7D": "7D",
+  "30D": "30D",
+  "90D": "90D",
+  "1Y": "1R"
 }

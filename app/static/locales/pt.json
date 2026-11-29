@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Não foi possível guardar a interface de rede: {reason}",
   "Could not load network usage: {reason}": "Não foi possível carregar a utilização da rede: {reason}",
   "Unavailable": "Indisponível",
-  "Provider report": "Relatório para o fornecedor"
+  "Provider report": "Relatório para o fornecedor",
+  "MONITOR": "MONITOR",
+  "TOOLS": "FERRAMENTAS",
+  "Usage": "Utilização",
+  ", then apply the container settings. Your existing data remains intact.": ", e aplique as definições do contentor. Os dados existentes são preservados.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DEMO · DADOS FICTÍCIOS",
+  "7D": "7D",
+  "30D": "30D",
+  "90D": "90D",
+  "1Y": "1A"
 }
