@@ -6,9 +6,9 @@ A free, open-source monitor for your Unraid or Docker server. Track measured dow
 
 [Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
 
-[![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](assets/demo/gibsons-broadband-monitor-demo.mp4)
+[![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](https://youtu.be/gEYj44pg4nI)
 
-**[Watch the 60-second demo](assets/demo/gibsons-broadband-monitor-demo.mp4)** · [View a sample provider report](assets/demo/provider-report-sample.pdf)
+**[Watch the narrated demo on YouTube](https://youtu.be/gEYj44pg4nI)** · [View a sample provider report](assets/demo/provider-report-sample.pdf)
 
 *The demo and sample report use clearly labelled synthetic data. They illustrate the interface, not a real broadband connection.*
 
@@ -154,7 +154,7 @@ The **Network usage** tab uses the same dark navy layout as the rest of the dash
 
 ## Screenshots and demo
 
-The [60-second walkthrough](assets/demo/gibsons-broadband-monitor-demo.mp4) shows the actual dashboard with synthetic sample data, followed by the report workflow. No private network history is used.
+The [narrated walkthrough on YouTube](https://youtu.be/gEYj44pg4nI) shows the actual dashboard with synthetic sample data, followed by the report workflow. Narration is AI-generated using HeyGen's Joanna voice. No private network history is used. The [original silent 60-second demo](assets/demo/gibsons-broadband-monitor-demo.mp4) is also available.
 
 [Overview](assets/demo/overview.png) · [Test history](assets/demo/history.png) · [Outage history](assets/demo/outages.png) · [Report form](assets/demo/report.png)
 
