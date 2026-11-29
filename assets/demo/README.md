@@ -1,4 +1,10 @@
-# 60-second product walkthrough
+# Product walkthroughs
+
+[Watch the narrated demo on YouTube](https://youtu.be/gEYj44pg4nI)
+
+The narrated version runs approximately 56 seconds and uses AI-generated narration with HeyGen's Joanna voice. Its six scenes follow the spoken sections. It uses the same labelled synthetic dashboard and report examples described below.
+
+## Original silent 60-second walkthrough
 
 [Download / play the MP4](gibsons-broadband-monitor-demo.mp4)
 
