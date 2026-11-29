@@ -36,6 +36,8 @@ The monitor needs an always-on Docker host or supported server. Full speed tests
 
 ## Quick start with Docker
 
+**[Watch the Docker installation tutorial](https://youtu.be/-BCTKm5T3bQ)** — narrated setup, opening the dashboard and keeping your history when updating.
+
 On a trusted private network, run the published image:
 
 ```sh
