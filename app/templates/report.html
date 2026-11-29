@@ -1,42 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07131f">
-  <title>Broadband provider report · Gibson's Broadband Monitor</title>
+  <title>{{ _("Broadband provider report") }} · Gibson's Broadband Monitor</title>
   <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}">
 </head>
 <body>
   <main>
-    <a class="back" href="{{ url_for('index') }}">← Back to dashboard</a>
-    <header><img src="{{ url_for('static', filename='icon.png') }}" alt="Gibson's Broadband Monitor"><div><p class="eyebrow">GIBSON'S BROADBAND MONITOR</p><h1>Your connection.<br>Your recorded history.</h1></div></header>
-    <p class="lead">Prepare a broadband provider report</p>
-    <p>Download a PDF of measured speeds, connectivity checks and recorded outages to discuss with your provider. Generated locally on your monitor; no account or cloud report service required.</p>
-    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <a class="back" href="{{ url_for('index') }}">{{ _("Back to dashboard") }}</a>
+    <header><img src="{{ url_for('static', filename='icon.png') }}" alt="Gibson's Broadband Monitor"><div><p class="eyebrow">GIBSON'S BROADBAND MONITOR</p><h1>{{ _("Your connection.") }}<br>{{ _("Your recorded history.") }}</h1></div></header>
+    <p class="lead">{{ _("Prepare a broadband provider report") }}</p>
+    <p>{{ _("Download a PDF of measured speeds, connectivity checks and recorded outages to discuss with your provider. Generated locally on your monitor; no account or cloud report service required.") }}</p>
+    {% if error %}<p class="error" role="alert">{{ _(error) }}</p>{% endif %}
     <form method="post" action="{{ url_for('broadband_report') }}">
       <input type="hidden" name="token" value="{{ token }}">
-      <label for="period">Report period</label>
-      <select name="period" id="period">
-        {% for code, title in [('7d','Last 7 days'),('30d','Last 30 days'),('90d','Last 90 days'),('1y','Last 365 days'),('all','All retained history'),('custom','Custom dates (UTC)')] %}
-        <option value="{{ code }}" {% if values.get('period','30d') == code %}selected{% endif %}>{{ title }}</option>
+      <label for="report-language">{{ _("Report language") }}</label>
+      <select id="report-language" name="language">
+        {% for code, name in report_languages.items() %}
+        <option value="{{ code }}" lang="{{ code }}" {% if language == code %}selected{% endif %}>{{ name }}</option>
         {% endfor %}
       </select>
-      <fieldset><legend>Custom dates (used only when Custom dates is selected)</legend><div class="dates">
-        <div><label for="start">From (UTC)</label><input id="start" name="start" type="date" max="{{ today }}" value="{{ values.get('start','') }}"></div>
-        <div><label for="end">Through (UTC, entire day)</label><input id="end" name="end" type="date" max="{{ today }}" value="{{ values.get('end','') }}"></div>
+      <button type="submit" name="action" value="preview" class="language-apply">{{ _("Apply language") }}</button>
+      <label for="period">{{ _("Report period") }}</label>
+      <select name="period" id="period">
+        {% for code, title in [('7d','Last 7 days'),('30d','Last 30 days'),('90d','Last 90 days'),('1y','Last 365 days'),('all','All retained history'),('custom','Custom dates (UTC)')] %}
+        <option value="{{ code }}" {% if values.get('period','30d') == code %}selected{% endif %}>{{ _(title) }}</option>
+        {% endfor %}
+      </select>
+      <fieldset><legend>{{ _("Custom dates (used only when Custom dates is selected)") }}</legend><div class="dates">
+        <div><label for="start">{{ _("From (UTC)") }}</label><input id="start" name="start" type="date" max="{{ today }}" value="{{ values.get('start','') }}"></div>
+        <div><label for="end">{{ _("Through (UTC, entire day)") }}</label><input id="end" name="end" type="date" max="{{ today }}" value="{{ values.get('end','') }}"></div>
       </div></fieldset>
-      <label for="provider">Provider name <span>Optional, entered by you</span></label>
-      <input id="provider" name="provider" maxlength="120" value="{{ values.get('provider','') }}" placeholder="Your broadband provider" autocomplete="off">
-      <label for="label">Connection or reference <span>Optional</span></label>
-      <input id="label" name="label" maxlength="120" value="{{ values.get('label','') }}" placeholder="e.g. Home connection" autocomplete="off">
-      <label for="notes">Notes for your provider <span>Optional, up to 1,500 characters</span></label>
-      <textarea id="notes" name="notes" maxlength="1500" rows="4" placeholder="Describe the problem and when you noticed it.">{{ values.get('notes','') }}</textarea>
-      <p class="small">These optional fields are included in this download and are not saved in the monitor's database. The report is currently in English; characters outside the PDF's Western European character set appear as ?. Avoid including passwords or other secrets.</p>
-      <button type="submit">↓ Download provider report (PDF)</button>
+      <label for="provider">{{ _("Provider name") }} <span>{{ _("Optional, entered by you") }}</span></label>
+      <input id="provider" name="provider" maxlength="120" value="{{ values.get('provider','') }}" placeholder="{{ _("Your broadband provider") }}" autocomplete="off">
+      <label for="label">{{ _("Connection or reference") }} <span>{{ _("Optional") }}</span></label>
+      <input id="label" name="label" maxlength="120" value="{{ values.get('label','') }}" placeholder="{{ _("e.g. Home connection") }}" autocomplete="off">
+      <label for="notes">{{ _("Notes for your provider") }} <span>{{ _("Optional, up to 1,500 characters") }}</span></label>
+      <textarea id="notes" name="notes" maxlength="1500" rows="4" placeholder="{{ _("Describe the problem and when you noticed it.") }}">{{ values.get('notes','') }}</textarea>
+      <p class="small">{{ _("These optional fields are included only in this download and are not saved in the database. Reports are available in English, French, German and Spanish. Unsupported characters appear as ?. Do not include passwords or other secrets.") }}</p>
+      <button type="submit" name="action" value="download">{{ _("Download provider report (PDF)") }}</button>
     </form>
-    <aside><h2>What the report shows</h2><p>Statistics include all recorded tests in your chosen window. Detail tables show up to 100 recent speed attempts and 100 outage events. Export CSV from the dashboard for the full retained speed history.</p><p>Measurements reflect the monitor's host and test servers. They do not prove that your provider caused a fault or guarantee compensation. Missing periods remain unknown, and successful-check percentage is not continuous uptime.</p><p>Review the downloaded PDF before sharing it. It contains dates, test-server names and any notes you enter.</p></aside>
+    <aside><h2>{{ _("What the report shows") }}</h2><p>{{ _("Statistics include all recorded tests in your chosen window. Detail tables show up to 100 recent speed attempts and 100 outage events. Export CSV from the dashboard for the full retained speed history.") }}</p><p>{{ _("Measurements reflect the monitor’s host and test servers. They do not prove that your provider caused a fault or guarantee compensation. Missing periods remain unknown, and successful-check percentage is not continuous uptime.") }}</p><p>{{ _("Review the downloaded PDF before sharing it. It contains dates, test-server names and any notes you enter.") }}</p></aside>
   </main>
 </body>
 </html>

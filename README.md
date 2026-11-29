@@ -22,7 +22,7 @@ Explore fictional speed history, outages and a simplified provider-report previe
 - **Keep a connection history.** Review detected outages alongside successful and failed speed tests.
 - **Have a clearer conversation with your provider.** Export a PDF summary, with dates, measured speeds and the limits of the observations.
 - **Keep control of your data.** Local history, CSV export and an optional dashboard password; no hosted monitoring subscription.
-- **Use your own language.** The dashboard supports 16 languages. Provider reports are currently in English.
+- **Use your own language.** The dashboard supports 16 languages. Provider reports are available in English, French, German and Spanish.
 
 The monitor needs an always-on Docker host or supported server. Full speed tests use bandwidth. Measurements reflect the host and selected test server; they do not establish ISP fault. See [how outages are measured](#how-outages-are-measured).
 
@@ -56,7 +56,7 @@ This starts speed testing, outage tracking and provider reports. Optional **Serv
 
 ## Broadband provider reports
 
-Open **Test history → Provider report** (or **Provider report** in the desktop sidebar), choose a period and select **Download provider report (PDF)**.
+Open **Test history → Provider report** (or **Provider report** in the desktop sidebar), choose a period and report language, then select **Download provider report (PDF)**. The report page follows your dashboard language for English, French, German and Spanish; other dashboard languages fall back to English.
 
 - Last 7, 30, 90 or 365 days, all retained history, or custom UTC dates.
 - Successful/failed test counts, average/minimum/maximum speeds, latency and jitter.
@@ -64,7 +64,7 @@ Open **Test history → Provider report** (or **Provider report** in the desktop
 - Optional provider name, connection reference and notes, included in the PDF without saving them in the database.
 - Up to 100 recent speed attempts and 100 outage details; statistics include all matching observations.
 
-Reports are generated on your monitor, without a cloud report service. They are currently in English with Western European text support; other characters appear as `?`. Review the PDF before sharing it. Missing periods remain unknown, and the report neither proves ISP fault nor establishes compensation entitlement. [Report details](docs/provider-reports.md).
+Reports are generated on your monitor, without a cloud report service. The form and PDFs support English, French, German and Spanish, including localized dates and number formatting. Your provider name, reference and notes stay as entered. Embedded fonts support Western European text; unsupported characters appear as `?`. Review the PDF before sharing it. Missing periods remain unknown, and the report neither proves ISP fault nor establishes compensation entitlement. [Report details](docs/provider-reports.md).
 
 ## What's included
 

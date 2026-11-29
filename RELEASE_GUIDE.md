@@ -38,4 +38,8 @@ The first counter read establishes a baseline. Downloads/uploads appear as diffe
 
 ## v0.5.0 provider reports
 
-Update the container image and preserve `/data` and existing environment variables. Open Test history → Provider report to generate a local PDF. No new mount or account is needed for reports. Existing network-counter mount guidance still applies to optional Server Network Usage. Reports are currently in English.
+Update the container image and preserve `/data` and existing environment variables. Open Test history → Provider report to generate a local PDF. No new mount or account is needed for reports. Existing network-counter mount guidance still applies to optional Server Network Usage. Report language support in v0.5.1 is described below.
+
+## v0.5.1 report languages
+
+The report form and PDFs now support English, French, German and Spanish. Update the container image, preserve `/data`, and open Provider report. The dashboard language is selected automatically when supported; use Report language to choose another. Apply language changes the form while retaining the entered fields. Downloads use the selected language without changing measurements or translating user notes. No database migration, new service or account is needed.
