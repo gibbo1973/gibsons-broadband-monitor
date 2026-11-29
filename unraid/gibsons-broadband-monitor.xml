@@ -6,8 +6,8 @@
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/</Support>
-  <Project>https://github.com/gibbo1973/gibsons-broadband-monitor</Project>
-  <Overview>See how your broadband performs over time, including when the connection fails. Gibson's Broadband Monitor is a free, open-source Unraid and Docker dashboard with scheduled speed tests, historical graphs, outage tracking and locally generated broadband provider PDF reports. Choose a report period, add optional notes and download a summary to discuss with your provider. Your monitoring history stays on your server; no cloud account or monitoring subscription is required. Dashboard: 16 languages. Provider reports: English. Watch the narrated demo in the app details.</Overview>
+  <Project>https://gibsons-broadband-monitor.glen-gibson-1899.chatgpt.site</Project>
+  <Overview>See how your broadband performs over time, including when the connection fails. Gibson's Broadband Monitor is a free, open-source Unraid and Docker dashboard with scheduled speed tests, historical graphs, outage tracking and locally generated broadband provider PDF reports. Choose a report period, add optional notes and download a summary to discuss with your provider. Your monitoring history stays on your server; no cloud account or monitoring subscription is required. Dashboard: 16 languages. Provider reports: English. Try the interactive sample dashboard on the project website, or watch the narrated demo in the app details.</Overview>
   <Beta>true</Beta>
   <Changes>## v0.5.0 Broadband provider reports
 - Download locally generated PDF reports with speeds, checks and outage history.
@@ -46,6 +46,10 @@ Unraid support forum: https://forums.unraid.net/topic/201461-gibsons-broadband-m
 Bug reports: https://github.com/gibbo1973/gibsons-broadband-monitor/issues
 
 DEMO AND DOCUMENTATION
+Website: https://gibsons-broadband-monitor.glen-gibson-1899.chatgpt.site
+Interactive sample dashboard: https://gibsons-broadband-monitor.glen-gibson-1899.chatgpt.site/#explore
+The browser demo uses fictional readings and does not test or monitor your connection.
+Source code and installation: https://github.com/gibbo1973/gibsons-broadband-monitor
 Narrated demo (56 seconds): https://www.youtube.com/watch?v=gEYj44pg4nI
 AI-generated narration uses HeyGen's Joanna voice.
 Original silent demo: https://github.com/gibbo1973/gibsons-broadband-monitor/releases/download/v0.5.0/Gibsons-Broadband-Monitor-Demo.mp4
