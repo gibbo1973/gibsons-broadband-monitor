@@ -8,6 +8,10 @@ A free, open-source monitor for your Unraid or Docker server. Track measured dow
 
 [![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](https://youtu.be/gEYj44pg4nI)
 
+**[Visit the website and try the interactive sample dashboard](https://gibsons-broadband-monitor.glen-gibson-1899.chatgpt.site)**
+
+Explore fictional speed history, outages and a simplified provider-report preview in your browser. The sample dashboard does not run speed tests or monitor your connection.
+
 **[Watch the narrated demo on YouTube](https://youtu.be/gEYj44pg4nI)** · [View a sample provider report](assets/demo/provider-report-sample.pdf)
 
 *The demo and sample report use clearly labelled synthetic data. They illustrate the interface, not a real broadband connection.*
