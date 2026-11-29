@@ -20,7 +20,13 @@ The PDF lists up to 100 recent speed attempts and 100 overlapping outage events.
 
 Provider name, connection reference and notes are entered by the user and marked accordingly. They are submitted to the local monitor over the same connection as the dashboard, used to generate the PDF and not written to the monitoring database. PDF responses and the form use no-store caching. Use HTTPS for remote access. Review a downloaded PDF before sharing; it contains timestamps, test-server names and any information you supplied.
 
-The form and report are currently in English. The initial PDF fonts support Western European characters; unsupported characters appear as ?. Keep references in that character set for an accurate rendering.
+## Report language
+
+From v0.5.1, the report form and downloaded PDF support English, French, German and Spanish. Opening Provider report carries over the dashboard language when supported; other dashboard languages fall back to English. The standalone report page can also use the browser’s language preference.
+
+Choose **Report language** before downloading. **Apply language** translates the form without generating a report and preserves your period, custom dates and optional fields. Each PDF uses the selected language for headings, explanations, table labels, missing-data messages, dates, decimal separators and page numbers. Times remain UTC and statistics use the same observations in every language. Non-English downloads include the language code in their filenames.
+
+Provider names, connection references, test-server names and notes are not translated. Embedded fonts support Western European characters, including accents; unsupported characters appear as `?`. Keep references within the supported character set for accurate rendering.
 
 No API keys, dashboard password, ntfy topic, raw diagnostic errors or server network-usage totals are included. Server network traffic is not a household broadband-usage meter.
 

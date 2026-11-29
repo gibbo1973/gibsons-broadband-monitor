@@ -101,6 +101,11 @@
         }
       }
       translatePage();
+      // Pass the browser-local dashboard preference to the server-rendered report.
+      const reportLanguage = ['en', 'fr', 'de', 'es'].includes(code) ? code : 'en';
+      for (const link of document.querySelectorAll('a[href="/report"]')) {
+        link.setAttribute('href', '/report?lang=' + reportLanguage);
+      }
       setupSelector();
     })();
     return ready;

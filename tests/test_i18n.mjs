@@ -8,10 +8,10 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(root,'app/static/i18n.js'),'utf8');
 
-function setup({languages=['en-GB'],saved=null,fail=false}={}) {
+function setup({languages=['en-GB'],saved=null,fail=false,reportLinks=[]}={}) {
   const window = {};
   const store = {getItem:()=>saved, setItem:()=>{}, removeItem:()=>{}};
-  const document = {body:null,addEventListener:()=>{},getElementById:()=>null};
+  const document = {body:null,addEventListener:()=>{},getElementById:()=>null,querySelectorAll:()=>reportLinks};
   const fetch = async url => {
     if (fail) throw Error('Network unavailable');
     const name = decodeURIComponent(url.split('/').at(-1));
@@ -68,4 +68,14 @@ test('unknown language or missing translation falls back safely to English',asyn
   const unavailable=setup({languages:['fr'],fail:true});
   await unavailable.init();
   assert.equal(unavailable.t('Settings'),'Settings');
+});
+
+test('report links follow the saved dashboard language with English fallback',async()=>{
+  for (const saved of ['en','fr','de','es','ja']) {
+    const links=[{setAttribute(name,value){this[name]=value;}},{setAttribute(name,value){this[name]=value;}}];
+    const i18n=setup({languages:['en-GB'],saved,reportLinks:links});
+    await i18n.init();
+    const expected=['en','fr','de','es'].includes(saved)?saved:'en';
+    for (const link of links) assert.equal(link.href,'/report?lang='+expected);
+  }
 });
