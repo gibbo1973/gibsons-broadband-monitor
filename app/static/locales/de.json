@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Netzwerkschnittstelle konnte nicht gespeichert werden: {reason}",
   "Could not load network usage: {reason}": "Netzwerknutzung konnte nicht geladen werden: {reason}",
   "Unavailable": "Nicht verfügbar",
-  "Provider report": "Bericht für den Anbieter"
+  "Provider report": "Bericht für den Anbieter",
+  "MONITOR": "MONITOR",
+  "TOOLS": "WERKZEUGE",
+  "Usage": "Nutzung",
+  ", then apply the container settings. Your existing data remains intact.": ", und wenden Sie anschließend die Container-Einstellungen an. Ihre vorhandenen Daten bleiben erhalten.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DEMO · FIKTIVE BEISPIELDATEN",
+  "7D": "7T",
+  "30D": "30T",
+  "90D": "90T",
+  "1Y": "1J"
 }

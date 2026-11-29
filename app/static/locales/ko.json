@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "네트워크 인터페이스를 저장할 수 없습니다: {reason}",
   "Could not load network usage: {reason}": "네트워크 사용량을 불러올 수 없습니다: {reason}",
   "Unavailable": "사용할 수 없음",
-  "Provider report": "통신사 제출 보고서"
+  "Provider report": "통신사 제출 보고서",
+  "MONITOR": "모니터",
+  "TOOLS": "도구",
+  "Usage": "사용량",
+  ", then apply the container settings. Your existing data remains intact.": ", 그런 다음 컨테이너 설정을 적용하세요. 기존 데이터는 유지됩니다.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "데모 · 가상 샘플 데이터",
+  "7D": "7일",
+  "30D": "30일",
+  "90D": "90일",
+  "1Y": "1년"
 }

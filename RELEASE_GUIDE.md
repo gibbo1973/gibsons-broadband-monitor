@@ -43,3 +43,7 @@ Update the container image and preserve `/data` and existing environment variabl
 ## v0.5.1 report languages
 
 The report form and PDFs now support English, French, German and Spanish. Update the container image, preserve `/data`, and open Provider report. The dashboard language is selected automatically when supported; use Report language to choose another. Apply language changes the form while retaining the entered fields. Downloads use the selected language without changing measurements or translating user notes. No database migration, new service or account is needed.
+
+## v0.5.2 language audit fixes
+
+Corrects remaining untranslated navigation labels, time-period shortcuts, network setup help and the history CSV button. Dashboard numbers and chart scales use the selected locale. Machine-readable CSV values and API numbers retain their stable format. Existing report languages and measurement calculations are unchanged. Update the container and preserve `/data`.

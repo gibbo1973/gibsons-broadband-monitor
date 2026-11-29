@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Netwerkinterface kon niet worden opgeslagen: {reason}",
   "Could not load network usage: {reason}": "Netwerkgebruik kon niet worden geladen: {reason}",
   "Unavailable": "Niet beschikbaar",
-  "Provider report": "Rapport voor de provider"
+  "Provider report": "Rapport voor de provider",
+  "MONITOR": "MONITOR",
+  "TOOLS": "HULPMIDDELEN",
+  "Usage": "Gebruik",
+  ", then apply the container settings. Your existing data remains intact.": ", en pas daarna de containerinstellingen toe. Uw bestaande gegevens blijven behouden.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DEMO · FICTIEVE GEGEVENS",
+  "7D": "7D",
+  "30D": "30D",
+  "90D": "90D",
+  "1Y": "1J"
 }

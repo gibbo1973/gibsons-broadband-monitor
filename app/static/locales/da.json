@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Kunne ikke gemme netværksgrænseflade: {reason}",
   "Could not load network usage: {reason}": "Kunne ikke hente netværksforbrug: {reason}",
   "Unavailable": "Ikke tilgængelig",
-  "Provider report": "Rapport til udbyderen"
+  "Provider report": "Rapport til udbyderen",
+  "MONITOR": "OVERVÅGNING",
+  "TOOLS": "VÆRKTØJER",
+  "Usage": "Forbrug",
+  ", then apply the container settings. Your existing data remains intact.": ", og anvend derefter containerindstillingerne. Dine eksisterende data bevares.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DEMO · FIKTIVE EKSEMPELDATA",
+  "7D": "7D",
+  "30D": "30D",
+  "90D": "90D",
+  "1Y": "1Å"
 }

@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "无法保存网络接口：{reason}",
   "Could not load network usage: {reason}": "无法加载网络使用量：{reason}",
   "Unavailable": "不可用",
-  "Provider report": "宽带服务商报告"
+  "Provider report": "宽带服务商报告",
+  "MONITOR": "监控",
+  "TOOLS": "工具",
+  "Usage": "用量",
+  ", then apply the container settings. Your existing data remains intact.": "，然后应用容器设置。现有数据将保留。",
+  "DEMO · SYNTHETIC SAMPLE DATA": "演示 · 虚构示例数据",
+  "7D": "7天",
+  "30D": "30天",
+  "90D": "90天",
+  "1Y": "1年"
 }

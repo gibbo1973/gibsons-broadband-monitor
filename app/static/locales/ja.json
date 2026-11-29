@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "ネットワークインターフェースを保存できません：{reason}",
   "Could not load network usage: {reason}": "ネットワーク使用量を読み込めません：{reason}",
   "Unavailable": "利用できません",
-  "Provider report": "プロバイダー向けレポート"
+  "Provider report": "プロバイダー向けレポート",
+  "MONITOR": "監視",
+  "TOOLS": "ツール",
+  "Usage": "使用量",
+  ", then apply the container settings. Your existing data remains intact.": "。その後、コンテナ設定を適用してください。既存のデータは保持されます。",
+  "DEMO · SYNTHETIC SAMPLE DATA": "デモ · 架空のサンプルデータ",
+  "7D": "7日",
+  "30D": "30日",
+  "90D": "90日",
+  "1Y": "1年"
 }

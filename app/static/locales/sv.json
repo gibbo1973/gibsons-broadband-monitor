@@ -204,5 +204,14 @@
   "Could not save network interface: {reason}": "Kunde inte spara nätverksgränssnitt: {reason}",
   "Could not load network usage: {reason}": "Kunde inte läsa nätverksanvändning: {reason}",
   "Unavailable": "Inte tillgängligt",
-  "Provider report": "Rapport till leverantören"
+  "Provider report": "Rapport till leverantören",
+  "MONITOR": "ÖVERVAKNING",
+  "TOOLS": "VERKTYG",
+  "Usage": "Användning",
+  ", then apply the container settings. Your existing data remains intact.": ", och tillämpa sedan behållarinställningarna. Befintliga data bevaras.",
+  "DEMO · SYNTHETIC SAMPLE DATA": "DEMO · FIKTIVA EXEMPELDATA",
+  "7D": "7D",
+  "30D": "30D",
+  "90D": "90D",
+  "1Y": "1Å"
 }
