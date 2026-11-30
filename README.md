@@ -12,7 +12,9 @@ A free, open-source monitor for your Unraid or Docker server. Track measured dow
 
 Explore fictional speed history, outages and a simplified provider-report preview in your browser. The sample dashboard does not run speed tests or monitor your connection.
 
-**[Watch the narrated demo on YouTube](https://youtu.be/gEYj44pg4nI)** · [View a sample provider report](assets/demo/provider-report-sample.pdf)
+**[Watch the 42-second Short](https://www.youtube.com/shorts/1rQIDVUepro)** · [Watch the narrated demo](https://youtu.be/gEYj44pg4nI) · [View a sample provider report](assets/demo/provider-report-sample.pdf)
+
+The Short, narrated demo and installation tutorial have English narration with English, French, German and Spanish subtitles. Translated titles and descriptions are available in French, German and Spanish.
 
 *The demo and sample report use clearly labelled synthetic data. They illustrate the interface, not a real broadband connection.*
 
@@ -159,6 +161,8 @@ The **Network usage** tab uses the same dark navy layout as the rest of the dash
 - **Security:** the read-only mount exposes the host procfs network directory to the container. The app reads only its `dev` counters file. It requires no Docker socket, privilege escalation, host networking, router credentials or external account. Without the mount, the dashboard marks host-usage logging as unavailable.
 
 ## Screenshots and demo
+
+[Watch the 42-second vertical overview](https://www.youtube.com/shorts/1rQIDVUepro) for speed history, detected interruptions and provider reports. Its related-video link opens the Docker installation tutorial.
 
 The [narrated walkthrough on YouTube](https://youtu.be/gEYj44pg4nI) shows the actual dashboard with synthetic sample data, followed by the report workflow. Narration is AI-generated using HeyGen's Joanna voice. No private network history is used. The [original silent 60-second demo](assets/demo/gibsons-broadband-monitor-demo.mp4) is also available.
 
