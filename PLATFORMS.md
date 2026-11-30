@@ -35,14 +35,14 @@ The package uses native Compose with `x-runtipi` metadata (schema version 2).
 
 ## Host counters and existing data
 
-Both packages bind `/proc/1/net` read-only to `/host/proc/net`. This requires a Linux Docker host with that procfs directory available; the app reads its `dev` file. Do not change `HOST_NET_DEV` to a directory.
+The CasaOS/ZimaOS, Runtipi and Synology packages bind `/proc/1/net` read-only to `/host/proc/net`. This requires a Linux Docker host with that procfs directory available; the app reads its `dev` file. Do not change `HOST_NET_DEV` to a directory.
 Monitoring covers one chosen host interface, including LAN traffic. Wait for two samples to see counter differences.
 
 Each platform has its own data directory. These packages do not migrate, replace or reset an existing Unraid installation. To migrate deliberately, stop the source container and back up its complete appdata first; preserve the database and SQLite journal files together. Keep the source intact until the destination history has been checked.
 
 ## Validation scope
 
-The distribution workflow checks metadata and Compose configuration, starts each package in Linux Docker, verifies health and host counter availability, and checks that seeded speed history and saved settings survive recreation. Store UI installation still needs validation on the target platform; passing these checks does not claim a completed CasaOS, ZimaOS or Runtipi UI install.
+The distribution workflow checks metadata and Compose configuration, starts each package in Linux Docker, verifies health and host counter availability, and checks that seeded speed history and saved settings survive recreation. Store UI installation still needs validation on the target platform; passing these checks does not claim a completed CasaOS, ZimaOS, Runtipi or Synology UI install.
 
 ## TrueNAS SCALE
 
@@ -69,6 +69,15 @@ Native runtime testing passed on amd64 YunoHost 12.1.43 / Debian 12.15 on 28 Nov
 
 Uses helpers 2.1, a dedicated system user, Python virtual environment, systemd/Waitress on loopback, nginx and YunoHost SSO. Requires a dedicated domain and YunoHost 12.1.17 or newer. arm64 and other YunoHost versions were not runtime tested. These were native lifecycle and HTTPS/SSO protocol checks, not an official CI run or browser automation. See the [validation report](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh/blob/main/doc/VALIDATION.md). AI assistance is disclosed. No runtime package defects were found; outdated documentation was corrected.
 
-## Synology and QNAP
+## Synology Container Manager
 
-The existing Linux amd64/arm64 image can be used with supported Container Manager or Container Station models, but container availability is separate from a native official Package Center/App Center listing. Synology's developer application was submitted through its official form on 28 November 2026, and the [confirmation page](https://synoform.synology.com/en-global/form/ticket_created) stated that the inquiry was received and an email reply would follow. Developer review, native DSM packaging, signing and target-device verification remain pending. QNAP's developer partner application was submitted on 27 November 2026 and its portal confirmed receipt pending review and approval. QNAP's status email confirms the application is Reviewing. Native QPKG packaging, target-device verification and App Center submission remain pending developer approval. No native SPK/QPKG validation or official listing is claimed.
+Installation file: [`synology/docker-compose.yml`](synology/docker-compose.yml). Follow the [Synology installation guide](synology/README.md) to create a Container Manager project on a supported DSM 7.2+ NAS.
+
+Uses the published Docker Hub image pinned to **v0.5.2**, port 8765, a dedicated `/volume1/docker/gibsons-broadband-monitor/data` → `/data` bind mount, and optional read-only `/proc/1/net` → `/host/proc/net` host counters. Create the data folder first and change the volume path if needed. Keep the same data folder and settings when updating. The guide covers backups, permissions and running without optional host counters.
+
+Independent community distribution does not require a partnership. Synology declined the partnership proposal, citing its current partnership priorities. This installation is not a native SPK, an official Package Center listing or a Synology endorsement. Automated Linux Docker validation is provided; DSM UI and target-device verification remain outstanding.
+
+## QNAP
+
+The existing Linux amd64/arm64 image can be used on models supporting Container Station; this is separate from a native official App Center listing. QNAP's developer partner application was submitted on 27 November 2026 and its portal confirmed receipt pending review and approval. QNAP's status email confirms the application is Reviewing. Native QPKG packaging, target-device verification and App Center submission remain pending developer approval. No native SPK/QPKG validation or official listing is claimed.
+
