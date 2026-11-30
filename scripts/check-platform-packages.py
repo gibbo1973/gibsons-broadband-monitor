@@ -1,4 +1,4 @@
-"""Check platform metadata and optionally run both packages in disposable Linux Docker."""
+"""Check platform metadata and optionally run packages in disposable Linux Docker."""
 import argparse
 import json
 import os
@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = (
     ROOT / 'casaos/Apps/GibsonsBroadbandMonitor/docker-compose.yml',
     ROOT / 'apps/gibsons-broadband-monitor/docker-compose.yml',
+    ROOT / 'synology/docker-compose.yml',
 )
 
 
@@ -26,7 +27,10 @@ def check_metadata():
     for path in PACKAGES:
         compose = yaml.safe_load(path.read_text())
         service = compose['services']['gibsons-broadband-monitor']
-        assert service['image'].endswith(':v0.4.1'), path
+        expected_image = ('gibbo73/gibsons-broadband-monitor:v0.5.2'
+                          if path == PACKAGES[2]
+                          else 'ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.4.1')
+        assert service['image'] == expected_image, path
         mounts = service['volumes']
         host = next(v for v in mounts if isinstance(v, dict) and v['target'] == '/host/proc/net')
         assert host['source'] == '/proc/1/net' and host['read_only'] is True
@@ -35,6 +39,12 @@ def check_metadata():
         assert service['cap_drop'] == ['ALL']
         assert set(service['cap_add']) == {'CHOWN', 'SETUID', 'SETGID'}
         assert 'no-new-privileges:true' in service['security_opt']
+        if path == PACKAGES[2]:
+            data = next(v for v in mounts if v['target'] == '/data')
+            assert data['source'] == '/volume1/docker/gibsons-broadband-monitor/data'
+            assert data['bind']['create_host_path'] is False
+            assert not data.get('read_only', False)
+            assert service['ports'] == ['8765:8765']
     assert yaml.safe_load(PACKAGES[1].read_text())['x-runtipi']['schema_version'] == 2
     print('Platform metadata, pinned images, persistent mounts and read-only host paths: passed')
 
@@ -43,7 +53,7 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
 
 
-def smoke(path):
+def smoke(path, host_counters=True):
     with tempfile.TemporaryDirectory(prefix='gbm-platform-') as tmp:
         tmp = Path(tmp)
         data = tmp / 'data'
@@ -60,6 +70,8 @@ def smoke(path):
                 con.execute("UPDATE settings SET value='321' WHERE key='slow_threshold'")
         doc = yaml.safe_load(path.read_text())
         service = doc['services']['gibsons-broadband-monitor']
+        if not host_counters:
+            service['volumes'] = [v for v in service['volumes'] if v['target'] != '/host/proc/net']
         # Only test-specific host directory, auth, scheduler and port are substituted.
         # The packaged image, entrypoint, capabilities and procfs mount are exercised unchanged.
         service['volumes'][0] = {'type': 'bind', 'source': str(data), 'target': '/data'}
@@ -77,16 +89,20 @@ def smoke(path):
                 run(*cmd, 'up', '-d', '--wait', '--wait-timeout', '90')
                 port = run(*cmd, 'port', 'gibsons-broadband-monitor', '8765', capture_output=True).stdout.strip()
                 base = 'http://' + port
-                assert get_json('/health') == {'status': 'ok', 'version': '0.4.1'}
+                expected_version = service['image'].rsplit(':v', 1)[1]
+                assert get_json('/health') == {'status': 'ok', 'version': expected_version}
                 usage = get_json('/api/network/usage')
-                assert usage['available'] is True and usage['source'] == 'host', usage
-                assert usage['interfaces'], usage
+                if host_counters:
+                    assert usage['available'] is True and usage['source'] == 'host', usage
+                    assert usage['interfaces'], usage
+                else:
+                    assert usage['available'] is False, usage
                 results = get_json('/api/results')['results']
                 assert len(results) == 1 and results[0]['download'] == 123, results
                 status = get_json('/api/status')
                 assert status['slow_threshold'] == 321, status
                 run(*cmd, 'down')
-            print(f'{path.relative_to(ROOT)}: startup, host counters and data/settings after recreation passed')
+            print(f'{path.relative_to(ROOT)} (host counters={host_counters}): startup and data/settings after recreation passed')
         except BaseException:
             subprocess.run([*cmd, 'logs', '--tail', '80'], check=False)
             raise
@@ -105,3 +121,7 @@ if __name__ == '__main__':
     if args.docker:
         for package in PACKAGES:
             smoke(package)
+        # DSM may restrict procfs access. Core monitoring must still start and
+        # retain history with the guide's optional counters mount removed.
+        smoke(PACKAGES[2], host_counters=False)
+

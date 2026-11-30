@@ -4,7 +4,7 @@
 
 A free, open-source monitor for your Unraid or Docker server. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
 
-[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
+[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Install on Synology](synology/README.md) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
 
 [![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](https://youtu.be/gEYj44pg4nI)
 
@@ -103,7 +103,7 @@ Translations are maintained in `app/static/locales/`. Please report any wording 
 
 ## Other installation platforms
 
-Docker Hub publishing and CasaOS/ZimaOS and Runtipi packages are described in the [platform guide](PLATFORMS.md). Catalogue review and Docker Hub account setup are separate from the existing Unraid installation.
+For Synology Container Manager, use the [installation file and step-by-step guide](synology/README.md). Docker Hub publishing and other platform packages are described in the [platform guide](PLATFORMS.md). Catalogue submissions and approvals are separate from community installation files.
 
 ## Install on Unraid (prebuilt image)
 
@@ -245,4 +245,5 @@ The app is still a beta. Contributions, installation feedback and issue reports 
 ## Credits and licences
 
 Gibson's Broadband Monitor is MIT licensed (see `LICENSE`). The broadband testing engine is the independent MIT-licensed [showwin/speedtest-go](https://github.com/showwin/speedtest-go), built from upstream during the Docker build. Flask and Waitress retain their respective licences. No third-party runtime CDN is needed for the dashboard.
+
 

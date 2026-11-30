@@ -1,0 +1,35 @@
+# Container Manager: create both folders in File Station before building the project.
+# Change /volume1 below if your docker shared folder is on another volume.
+services:
+  gibsons-broadband-monitor:
+    image: gibbo73/gibsons-broadband-monitor:v0.5.2
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      TZ: Europe/London
+      SPEED_INTERVAL_MINUTES: "60"
+      PROBE_INTERVAL_SECONDS: "30"
+      DASHBOARD_PASSWORD: ""  # Set a password before allowing access beyond your trusted LAN.
+      # SECRET_KEY: "replace-with-a-long-random-secret"
+    volumes:
+      - type: bind
+        source: /volume1/docker/gibsons-broadband-monitor/data
+        target: /data
+        bind:
+          create_host_path: false
+      # Optional: remove this entire second mount if DSM blocks host counters.
+      - type: bind
+        source: /proc/1/net
+        target: /host/proc/net
+        read_only: true
+        bind:
+          create_host_path: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
