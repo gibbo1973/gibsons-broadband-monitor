@@ -46,11 +46,46 @@ The distribution workflow checks metadata and Compose configuration, starts each
 
 ## TrueNAS SCALE
 
-Source package: `platforms/truenas/ix-dev/community/gibsons-broadband-monitor`.
-Official submission: [truenas/apps #6723](https://github.com/truenas/apps/pull/6723), ready for review following runtime testing on 28 November 2026. App-request discussion: [#6725](https://github.com/truenas/apps/issues/6725), opened after the draft. Upstream workflows await maintainer approval.
-Requires TrueNAS SCALE 24.10.2.2 or newer. During installation select dedicated persistent storage, a dashboard password and a stable session secret. Host traffic counters are optional and disabled by default.
+### Install as a custom app
 
-Official metadata and question schemas, library hash and two template/portal scenarios pass. Runtime tested on amd64 TrueNAS SCALE 25.10.0.1 in a disposable KVM VM using the exact submitted catalogue package. Both ixVolume and host-path installations reached healthy status, completed real speed tests and preserved history after TrueNAS-managed restarts. Verified catalogue/details/edit screens, Web UI launch, password login, saved settings, CSV export, optional read-only host counters and the application running as UID/GID 10001. Other SCALE releases were not runtime tested. The expected icon CDN URL awaits maintainer upload from the source artwork linked in the PR.
+Gibson's Broadband Monitor can be installed through the Docker Compose editor on TrueNAS SCALE 24.10 or later. This custom installation is independent of the official catalogue submission. The example uses the published multi-architecture v0.5.2 image. The YAML has been checked locally and still needs an end-to-end test in the TrueNAS UI.
+
+1. Create a dedicated dataset for the monitor. For example, create `tank/gibsons-broadband-monitor` if your pool is named `tank`. Use a dataset dedicated to the app because the container prepares the folder's ownership at startup.
+2. Open **Apps → Discover Apps → ⋮ → Install via YAML**. Give the app a name such as `gibsons-broadband-monitor`. See the [TrueNAS custom app instructions](https://www.truenas.com/docs/scale/25.10/scaleuireference/apps/installcustomappscreens/).
+3. Paste the YAML below. Replace the dataset path and both credential placeholders before saving. Use a strong dashboard password and a stable random session secret. For a literal dollar sign in a credential, enter `$` in the Compose editor.
+4. Once the app is running, open `http://YOUR-TRUENAS-IP:8765` from your local network. If port 8765 is in use, change the first number in `"8765:8765"` and use that port in your browser.
+
+```yaml
+services:
+  monitor:
+    image: gibbo73/gibsons-broadband-monitor:v0.5.2
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      DASHBOARD_PASSWORD: "replace-with-a-strong-password"
+      SECRET_KEY: "replace-with-a-long-random-session-secret"
+    volumes:
+      - type: bind
+        source: /mnt/tank/gibsons-broadband-monitor
+        target: /data
+        bind:
+          create_host_path: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+```
+
+This example enables speed tests, outage tracking and reports. Keep the same dataset and session secret when updating to retain your history and login state.
+
+### Official catalogue status
+
+[TrueNAS closed PR #6723](https://github.com/truenas/apps/pull/6723) without merging on 1 December 2026. The [app request #6725](https://github.com/truenas/apps/issues/6725) is still open. The [final catalogue package](https://github.com/gibbo1973/truenas-apps/tree/35712787dfb60476b3c78a6d5023d5f7a51d1c5e/ix-dev/community/gibsons-broadband-monitor) passed local template and catalogue metadata checks. Its official CI jobs did not run and that revision still needs a live TrueNAS install test. The live test on 28 November covered earlier commit `ea1aafdc`.
 
 ## Umbrel
 
