@@ -97,12 +97,45 @@ Official lint with image checks passes with zero errors and three intentional wa
 
 ## YunoHost
 
-Dedicated native package: [`gibsons_broadband_monitor_ynh`](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh).
-Official catalogue submission: [YunoHost/apps #3741](https://github.com/YunoHost/apps/pull/3741), ready for review with `state = "working"`, pinned to package commit `feaf20f0b2389a156f1d8246e253225699831245`. Official catalogue acceptance and package CI remain pending; no official quality level is claimed.
+### Direct native installation
 
-Native runtime testing passed on amd64 YunoHost 12.1.43 / Debian 12.15 on 28 November 2026: fresh installation, HTTPS with certificate verification, actual portal sign-in, anonymous/spoofed-identity rejection, user permission restrictions, automatic and manual real speed tests, saved settings, host counters, CSV export and service restart. Native online backup, full purge and restore preserved original measurements, settings and the session secret. Forced same-version upgrade, native domain change, isolated multiple instances and final clean removal also passed. One transient provider response failed correctly and a later manual retry succeeded.
+**Available now through independent distribution.**
 
-Uses helpers 2.1, a dedicated system user, Python virtual environment, systemd/Waitress on loopback, nginx and YunoHost SSO. Requires a dedicated domain and YunoHost 12.1.17 or newer. arm64 and other YunoHost versions were not runtime tested. These were native lifecycle and HTTPS/SSO protocol checks, not an official CI run or browser automation. See the [validation report](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh/blob/main/doc/VALIDATION.md). AI assistance is disclosed. No runtime package defects were found; outdated documentation was corrected.
+Gibson's Broadband Monitor can be installed directly on YunoHost without Docker or official catalogue admission.
+
+```bash
+sudo yunohost app install https://github.com/gibbo1973/gibsons_broadband_monitor_ynh
+```
+
+- Native package version: 0.4.1~ynh1.
+- Minimum YunoHost version: 12.1.17.
+- Architectures: amd64 and arm64.
+- Requires a dedicated domain or subdomain.
+- Uses YunoHost SSO, nginx, systemd and persistent SQLite storage.
+
+See the [full installation, upgrade and backup guide](doc/INSTALL_YUNOHOST.md).
+
+### Validation
+
+Native runtime testing passed on 28 November 2026 using amd64, YunoHost 12.1.43 and Debian 12.15.
+
+Testing covered installation, HTTPS, authentication, access permissions, real speed measurements, host traffic counters, CSV export, service restart, backup and restoration, same-version upgrades, domain changes and isolated multiple instances.
+
+Historical measurements, saved settings and the session secret were preserved during the tested upgrade and backup/restore procedures.
+
+ARM64, other YunoHost versions and cross-version upgrades remain untested.
+
+[Full validation report](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh/blob/feaf20f0b2389a156f1d8246e253225699831245/doc/VALIDATION.md).
+
+### Official catalogue status
+
+The [official catalogue submission #3741](https://github.com/YunoHost/apps/pull/3741) has not been approved.
+
+On 2 December 2026, a catalogue reviewer [confirmed that catalogue admission is not required for direct installation](https://github.com/YunoHost/apps/pull/3741#issuecomment-7330566228).
+
+The native package is independently maintained. Official catalogue CI, an official quality level and independent security review are not claimed.
+
+[Native package repository](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh) · [Package issues and support](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh/issues)
 
 ## Synology Container Manager
 

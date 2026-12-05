@@ -2,9 +2,9 @@
 
 **See how your broadband performs over time - including when the connection fails.**
 
-A free, open-source monitor for your Unraid or Docker server. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
+A free, open-source broadband monitor for Unraid, Docker, YunoHost and other self-hosted platforms. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
 
-[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Install on Synology](synology/README.md) · [Install on TrueNAS](PLATFORMS.md#truenas-scale) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
+[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Install on Synology](synology/README.md) · [Install on TrueNAS](PLATFORMS.md#truenas-scale) · [Install on YunoHost](doc/INSTALL_YUNOHOST.md) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
 
 [![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](https://youtu.be/gEYj44pg4nI)
 
@@ -87,7 +87,9 @@ Reports are generated on your monitor, without a cloud report service. The form 
 - Dashboard and sign-in screen localized in **16 languages**, with automatic browser detection and a manual language selector
 - Square-cropped app icon derived from the original brand graphic (original proportions preserved; no stretching)
 
-**Requirements:** Docker (or Unraid with Docker), internet connectivity, and storage for the SQLite database. Builds for amd64 and arm64 with the supplied Dockerfile.
+**Requirements:** An always-on supported server, internet connectivity and persistent storage for the SQLite database.
+
+Docker installations support amd64 and arm64. YunoHost also has a dedicated native package that does not require Docker.
 
 ## Languages
 
@@ -106,6 +108,24 @@ Translations are maintained in `app/static/locales/`. Please report any wording 
 ## Other installation platforms
 
 For Synology Container Manager, use the [installation file and step-by-step guide](synology/README.md). Docker Hub publishing and other platform packages are described in the [platform guide](PLATFORMS.md). Catalogue submissions and approvals are separate from community installation files.
+
+## Install on YunoHost
+
+Gibson's Broadband Monitor is available as a native YunoHost application without Docker.
+
+Install directly from the independently maintained package repository:
+
+```bash
+sudo yunohost app install https://github.com/gibbo1973/gibsons_broadband_monitor_ynh
+```
+
+Requires YunoHost 12.1.17 or newer and a dedicated domain or subdomain.
+
+The native package currently provides v0.4.1 and has passed manual installation, authentication, backup, restoration and same-version upgrade testing.
+
+Direct installation does not require official catalogue approval. This package is independently maintained and is not currently an approved YunoHost catalogue listing.
+
+**[Full YunoHost installation and upgrade guide](doc/INSTALL_YUNOHOST.md)** · [Native package repository](https://github.com/gibbo1973/gibsons_broadband_monitor_ynh)
 
 ## Install on Unraid (prebuilt image)
 
