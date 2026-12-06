@@ -29,7 +29,7 @@ def check_metadata():
         service = compose['services']['gibsons-broadband-monitor']
         expected_image = ('gibbo73/gibsons-broadband-monitor:v0.5.2'
                           if path == PACKAGES[2]
-                          else 'ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.4.1')
+                          else 'ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.5.2')
         assert service['image'] == expected_image, path
         mounts = service['volumes']
         host = next(v for v in mounts if isinstance(v, dict) and v['target'] == '/host/proc/net')
@@ -46,6 +46,16 @@ def check_metadata():
             assert not data.get('read_only', False)
             assert service['ports'] == ['8765:8765']
     assert yaml.safe_load(PACKAGES[1].read_text())['x-runtipi']['schema_version'] == 2
+    casa = yaml.safe_load(PACKAGES[0].read_text())
+    tipi = yaml.safe_load(PACKAGES[1].read_text())
+    assert casa['x-casaos']['version'] == config['version'] == '0.5.2'
+    assert set(casa['x-casaos']['architectures']) == set(config['supported_architectures']) == {'amd64', 'arm64'}
+    cs = casa['services']['gibsons-broadband-monitor']
+    ts = tipi['services']['gibsons-broadband-monitor']
+    assert any(v.get('source') == '/DATA/AppData/$AppID/data' and v.get('target') == '/data' for v in cs['volumes'])
+    assert '${APP_DATA_DIR}/data:/data' in ts['volumes']
+    assert ts['environment']['DASHBOARD_PASSWORD'] == '${GBM_DASHBOARD_PASSWORD}'
+    assert ts['environment']['SECRET_KEY'] == '${GBM_SECRET_KEY}'
     print('Platform metadata, pinned images, persistent mounts and read-only host paths: passed')
 
 

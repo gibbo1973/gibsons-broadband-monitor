@@ -109,6 +109,8 @@ Translations are maintained in `app/static/locales/`. Please report any wording 
 
 For Synology Container Manager, use the [installation file and step-by-step guide](synology/README.md). Docker Hub publishing and other platform packages are described in the [platform guide](PLATFORMS.md). Catalogue submissions and approvals are separate from community installation files.
 
+**CasaOS / ZimaOS and Runtipi:** Independent v0.5.2 packages include multilingual provider PDF reports. See the [platform installation and upgrade guide](PLATFORMS.md). Preserve persistent data and authentication settings when upgrading. Independent distribution does not imply official catalogue approval.
+
 ## Install on YunoHost
 
 Gibson's Broadband Monitor is available as a native YunoHost application without Docker.

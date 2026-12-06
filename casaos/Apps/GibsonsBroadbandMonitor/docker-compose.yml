@@ -1,7 +1,7 @@
 name: gibsons-broadband-monitor
 services:
   gibsons-broadband-monitor:
-    image: ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.4.1
+    image: ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.5.2
     restart: unless-stopped
     ports:
       - target: 8765
@@ -45,7 +45,7 @@ x-casaos:
     en_US: >-
       Monitor scheduled download, upload and latency tests, connection availability,
       outage history and traffic on one host interface. Includes historical charts,
-      CSV exports, optional ntfy alerts and 16 interface languages. Measurements and
+      CSV exports, multilingual provider PDF reports, optional ntfy alerts and 16 interface languages. Measurements and
       settings stay in a local SQLite database. Host traffic includes local transfers;
       it is not an ISP billing meter or whole-household traffic measurement.
   author: gibbo1973
@@ -54,8 +54,8 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "0.4.1"
-  update_at: "2026-11-27"
+  version: "0.5.2"
+  update_at: "2026-12-06"
   screenshot_link:
     - screenshot-1.png
     - screenshot-2.png
@@ -67,7 +67,7 @@ x-casaos:
         updating. Open Settings to configure a dashboard password before remote use.
         After installation, allow two samples about a minute apart for usage totals.
   release_notes:
-    en_US: Initial app-store package for v0.4.1, including the corrected read-only network directory mount.
+    en_US: Updated to v0.5.2 with multilingual provider PDF reports, improved translations and localised number formatting. Preserve persistent data when updating.
   website: https://github.com/gibbo1973/gibsons-broadband-monitor
   repo: https://github.com/gibbo1973/gibsons-broadband-monitor
   support: https://github.com/gibbo1973/gibsons-broadband-monitor/issues

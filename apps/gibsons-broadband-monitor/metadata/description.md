@@ -4,6 +4,7 @@ Track download and upload speeds, latency, outages and server network usage from
 
 - Scheduled speed tests and connection checks
 - Historical charts, CSV export and optional ntfy alerts
+- Downloadable provider PDF reports in English, French, German and Spanish
 - Sixteen interface languages
 - SQLite measurements and settings retained in the app's persistent data directory
 
@@ -19,7 +20,7 @@ Traffic includes local transfers, containers and internet activity on that inter
 
 ## Updates and data
 
-Keep the existing `${APP_DATA_DIR}/data` → `/data` mapping and its contents. Do not delete app data during updates.
+Keep the existing `${APP_DATA_DIR}/data` → `/data` mapping and its contents. Do not delete app data during updates. Retain the existing dashboard password and session secret.
 Moving from Unraid requires a separate backed-up database transfer; adding this store does not move an existing installation.
 
 [Source and support](https://github.com/gibbo1973/gibsons-broadband-monitor) · [Upgrade guide](https://github.com/gibbo1973/gibsons-broadband-monitor/blob/main/RELEASE_GUIDE.md)

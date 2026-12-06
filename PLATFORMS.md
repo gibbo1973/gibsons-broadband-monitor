@@ -20,6 +20,10 @@ Import the Compose file through the platform's custom installation interface. It
 The default web port is 8765; change the host port if already in use. Configure a dashboard password before remote use.
 Submitted to the official ZimaOS store: [IceWhaleTech/CasaOS-AppStore #1188](https://github.com/IceWhaleTech/CasaOS-AppStore/pull/1188). The submission is open; it is not an approved catalogue listing.
 
+### Updating an existing installation
+
+The independent package provides v0.5.2 for amd64 and arm64 Linux Docker hosts. Stop the container and back up its complete data directory before updating. Update the image to `ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.5.2` while retaining the existing resolved `/DATA/AppData/$AppID/data` mapping, authentication settings, environment variables and host port. Do not delete app data. No database migration or new configuration is required. Verify dashboard access, history, settings and provider PDF reports after updating.
+
 ## Runtipi community store
 
 The official store is currently closed to new applications. This repository provides the supported community-store structure under `apps/`.
@@ -32,6 +36,10 @@ https://github.com/gibbo1973/gibsons-broadband-monitor
 Name it **Gibson's Broadband Monitor**, then select the app from that store.
 Choose a dashboard password; Runtipi creates the session secret. App data stays under `${APP_DATA_DIR}/data`.
 The package uses native Compose with `x-runtipi` metadata (schema version 2).
+
+### Updating an existing installation
+
+Refresh the independent community store and select the v0.5.2 update. Back up the complete `${APP_DATA_DIR}/data` directory with the container stopped. Retain the existing `GBM_DASHBOARD_PASSWORD` and `GBM_SECRET_KEY` values. Do not uninstall or delete persistent data. Verify authentication, history, settings and provider PDF reports after updating.
 
 ## Host counters and existing data
 
