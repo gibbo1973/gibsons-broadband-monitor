@@ -87,13 +87,21 @@ This example enables speed tests, outage tracking and reports. Keep the same dat
 
 [TrueNAS closed PR #6723](https://github.com/truenas/apps/pull/6723) without merging on 1 December 2026. The [app request #6725](https://github.com/truenas/apps/issues/6725) is still open. The [final catalogue package](https://github.com/gibbo1973/truenas-apps/tree/35712787dfb60476b3c78a6d5023d5f7a51d1c5e/ix-dev/community/gibsons-broadband-monitor) passed local template and catalogue metadata checks. Its official CI jobs did not run and that revision still needs a live TrueNAS install test. The live test on 28 November covered earlier commit `ea1aafdc`.
 
-## Umbrel
+## Umbrel community app store
 
-Source package: `platforms/umbrel/gibsons-broadband-monitor`.
-Official submission: [getumbrel/umbrel-apps #6438](https://github.com/getumbrel/umbrel-apps/pull/6438), ready for review after runtime testing on 28 November 2026. Synced with the current catalogue on 28 November 2026; GitHub reports no merge conflicts and the official PR lint passed.
-Uses port 8766, Umbrel authentication, a per-install app password and session secret, and dedicated persistent SQLite storage. The image is pinned to the public v0.4.1 multi-architecture index.
+**Available through Gibson's independently maintained community app store.** In Umbrel's App Store menu, open **Community App Stores** and add:
 
-Official lint with image checks passes with zero errors and three intentional warnings for the read-only host-counter mount, required startup capabilities and no-new-privileges setting; reasons are recorded in the PR. Fresh install, home-screen launch, generated-password login, real scheduled/manual speed tests and a platform-managed restart passed on amd64 umbrelOS 2.0.1 in a disposable KVM VM. History, settings and the signed-in session survived restart; settled logs show successful operation. HTTPS on port 8766 passed certificate verification against the test system's local CA and redirected to HTTPS app-auth. The HTTPS browser workflow also passed after the user acknowledged the local certificate warning: Umbrel sign-in returned to the dashboard on HTTPS port 8766; saved settings, history and real host traffic were visible, and a manually triggered speed test completed successfully. The submission is ready for review. arm64 and older Umbrel releases were not runtime tested.
+```text
+https://github.com/gibbo1973/gibsons-broadband-monitor
+```
+
+Open **Gibson's App Store** and install **Gibson's Broadband Monitor**. See the [installation, updates and backup guide](doc/INSTALL_UMBREL.md).
+
+The store uses `umbrel-app-store.yml` and the root `gibsons-broadband-monitor/` package. Its container configuration is unchanged from the source under `platforms/umbrel/gibsons-broadband-monitor`. The package remains on the runtime-tested **v0.4.1** multi-architecture image, pinned by digest. Provider PDF reports require v0.5.0 or later and are not included in this community package.
+
+Uses port 8766, Umbrel authentication, a per-install app password/session secret and dedicated persistent SQLite storage. Fresh install, authenticated launch, real speed tests, host traffic, saved settings, CSV export and a platform-managed restart passed on amd64 umbrelOS 2.0.1 on 28 November 2026. History, settings and the session survived restart; HTTPS launch was also checked. The new community-store discovery path still needs an end-to-end Umbrel UI installation. arm64 and other umbrelOS releases were not runtime tested.
+
+Umbrel [closed official PR #6438 without merging on 9 December 2026](https://github.com/getumbrel/umbrel-apps/pull/6438#issuecomment-7541610525), explaining that submissions are paused and the code had not been reviewed. Community distribution is separate from official catalogue approval.
 
 ## YunoHost
 

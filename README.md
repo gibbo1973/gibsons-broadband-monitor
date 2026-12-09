@@ -4,7 +4,7 @@
 
 A free, open-source broadband monitor for Unraid, Docker, YunoHost and other self-hosted platforms. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
 
-[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Install on Synology](synology/README.md) · [Install on TrueNAS](PLATFORMS.md#truenas-scale) · [Install on YunoHost](doc/INSTALL_YUNOHOST.md) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
+[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Install on Synology](synology/README.md) · [Install on TrueNAS](PLATFORMS.md#truenas-scale) · [Install on YunoHost](doc/INSTALL_YUNOHOST.md) · [Install on Umbrel](doc/INSTALL_UMBREL.md) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
 
 [![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](https://youtu.be/gEYj44pg4nI)
 

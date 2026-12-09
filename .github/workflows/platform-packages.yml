@@ -15,6 +15,8 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements.txt PyYAML jsonschema
+      - name: Validate Umbrel community store
+        run: python scripts/check-umbrel-store.py
       - name: Validate metadata and exercise installation packages
         run: python scripts/check-platform-packages.py --docker
       - name: Validate CasaOS Compose
