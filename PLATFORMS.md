@@ -103,6 +103,8 @@ Uses port 8766, Umbrel authentication, a per-install app password/session secret
 
 Umbrel [closed official PR #6438 without merging on 9 December 2026](https://github.com/getumbrel/umbrel-apps/pull/6438#issuecomment-7541610525), explaining that submissions are paused and the code had not been reviewed. Community distribution is separate from official catalogue approval.
 
+[Official app request #6524](https://github.com/getumbrel/umbrel-apps/issues/6524) is open, with the developer relationship disclosed. Interested users can add a 👍 reaction to the request to express demand.
+
 ## YunoHost
 
 ### Direct native installation

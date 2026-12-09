@@ -45,6 +45,8 @@ The community store adds discovery metadata and remote artwork. Its structure an
 
 Umbrel [closed the original submission #6438 on 9 December 2026](https://github.com/getumbrel/umbrel-apps/pull/6438#issuecomment-7541610525) because new app submissions are paused. The maintainer explicitly said the code had not been reviewed and recommended community distribution and an app request. This is not an official catalogue listing or an Umbrel endorsement.
 
+[Official app request #6524](https://github.com/getumbrel/umbrel-apps/issues/6524) is open, with the developer relationship disclosed. Interested users can add a 👍 reaction to the request to express demand.
+
 For support, [open an issue in the application repository](https://github.com/gibbo1973/gibsons-broadband-monitor/issues) and include the app/umbrelOS versions and relevant logs with passwords and private information removed.
 
 Store format: [Umbrel's community app store template](https://github.com/getumbrel/umbrel-community-app-store).
