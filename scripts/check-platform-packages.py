@@ -17,6 +17,7 @@ PACKAGES = (
     ROOT / 'casaos/Apps/GibsonsBroadbandMonitor/docker-compose.yml',
     ROOT / 'apps/gibsons-broadband-monitor/docker-compose.yml',
     ROOT / 'synology/docker-compose.yml',
+    ROOT / 'qnap/docker-compose.yml',
 )
 
 
@@ -28,7 +29,7 @@ def check_metadata():
         compose = yaml.safe_load(path.read_text())
         service = compose['services']['gibsons-broadband-monitor']
         expected_image = ('gibbo73/gibsons-broadband-monitor:v0.5.2'
-                          if path == PACKAGES[2]
+                          if path.parent.name in {'synology', 'qnap'}
                           else 'ghcr.io/gibbo1973/gibsons-broadband-monitor:v0.4.1')
         assert service['image'] == expected_image, path
         mounts = service['volumes']
@@ -39,9 +40,12 @@ def check_metadata():
         assert service['cap_drop'] == ['ALL']
         assert set(service['cap_add']) == {'CHOWN', 'SETUID', 'SETGID'}
         assert 'no-new-privileges:true' in service['security_opt']
-        if path == PACKAGES[2]:
+        if path.parent.name in {'synology', 'qnap'}:
             data = next(v for v in mounts if v['target'] == '/data')
-            assert data['source'] == '/volume1/docker/gibsons-broadband-monitor/data'
+            expected_data = ('/share/Container/gibsons-broadband-monitor/data'
+                             if path.parent.name == 'qnap'
+                             else '/volume1/docker/gibsons-broadband-monitor/data')
+            assert data['source'] == expected_data
             assert data['bind']['create_host_path'] is False
             assert not data.get('read_only', False)
             assert service['ports'] == ['8765:8765']
@@ -121,7 +125,7 @@ if __name__ == '__main__':
     if args.docker:
         for package in PACKAGES:
             smoke(package)
-        # DSM may restrict procfs access. Core monitoring must still start and
-        # retain history with the guide's optional counters mount removed.
-        smoke(PACKAGES[2], host_counters=False)
-
+        # NAS platforms may restrict procfs access. Core monitoring must still
+        # start and retain history with the optional counters mount removed.
+        for package in PACKAGES[2:]:
+            smoke(package, host_counters=False)

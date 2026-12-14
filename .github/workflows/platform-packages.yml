@@ -25,6 +25,8 @@ jobs:
           AppID: gibsons-broadband-monitor
       - name: Validate Synology Compose
         run: docker compose -f synology/docker-compose.yml config -q
+      - name: Validate QNAP Compose
+        run: docker compose -f qnap/docker-compose.yml config -q
       - name: Validate Runtipi Compose
         run: docker compose -f apps/gibsons-broadband-monitor/docker-compose.yml config -q
         env:
@@ -32,4 +34,3 @@ jobs:
           TZ: UTC
           GBM_DASHBOARD_PASSWORD: validation-only-password
           GBM_SECRET_KEY: validation-only-session-secret
-
