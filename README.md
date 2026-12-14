@@ -107,7 +107,7 @@ Translations are maintained in `app/static/locales/`. Please report any wording 
 
 ## Other installation platforms
 
-For Synology Container Manager, use the [installation file and step-by-step guide](synology/README.md). Docker Hub publishing and other platform packages are described in the [platform guide](PLATFORMS.md). Catalogue submissions and approvals are separate from community installation files.
+For QNAP Container Station, use the [installation file and step-by-step guide](qnap/README.md). For Synology Container Manager, use the [installation file and step-by-step guide](synology/README.md). These are independent community installations. Docker Hub publishing and other platform packages are described in the [platform guide](PLATFORMS.md). Catalogue submissions and approvals are separate from community installation files. Report security issues privately through the [security reporting contact](SECURITY.md).
 
 ## Install on YunoHost
 
@@ -269,5 +269,3 @@ The app is still a beta. Contributions, installation feedback and issue reports 
 ## Credits and licences
 
 Gibson's Broadband Monitor is MIT licensed (see `LICENSE`). The broadband testing engine is the independent MIT-licensed [showwin/speedtest-go](https://github.com/showwin/speedtest-go), built from upstream during the Docker build. Flask and Waitress retain their respective licences. No third-party runtime CDN is needed for the dashboard.
-
-

@@ -33,16 +33,24 @@ Name it **Gibson's Broadband Monitor**, then select the app from that store.
 Choose a dashboard password; Runtipi creates the session secret. App data stays under `${APP_DATA_DIR}/data`.
 The package uses native Compose with `x-runtipi` metadata (schema version 2).
 
+## QNAP Container Station
+
+Use the [installation and update guide](qnap/README.md) and [Compose file](qnap/docker-compose.yml) with Container Station 3 on a compatible amd64 or arm64 NAS. The package uses the published v0.5.2 image and a dedicated `/share/Container/gibsons-broadband-monitor/data` bind mount; adjust that path to your shared folder. Keep the same `/data` source when updating to retain history.
+
+Gibson's Broadband Monitor is independently maintained, not a QNAP product, affiliation or endorsement, official App Center listing, or QNAP-verified template. The app uses its own name and artwork. Security reporting contact: the private [Report a vulnerability form](https://github.com/gibbo1973/gibsons-broadband-monitor/security/advisories/new), documented in [SECURITY.md](SECURITY.md).
+
+Linux Docker package checks cover startup, host counters and history/settings after recreation, including operation with the optional counters mount removed. A QNAP Container Station UI installation and NAS-specific permissions remain unverified.
+
 ## Host counters and existing data
 
-The CasaOS/ZimaOS, Runtipi and Synology packages bind `/proc/1/net` read-only to `/host/proc/net`. This requires a Linux Docker host with that procfs directory available; the app reads its `dev` file. Do not change `HOST_NET_DEV` to a directory.
+The CasaOS/ZimaOS, Runtipi, Synology and QNAP packages bind `/proc/1/net` read-only to `/host/proc/net`. This requires a Linux Docker host with that procfs directory available; the app reads its `dev` file. Do not change `HOST_NET_DEV` to a directory.
 Monitoring covers one chosen host interface, including LAN traffic. Wait for two samples to see counter differences.
 
 Each platform has its own data directory. These packages do not migrate, replace or reset an existing Unraid installation. To migrate deliberately, stop the source container and back up its complete appdata first; preserve the database and SQLite journal files together. Keep the source intact until the destination history has been checked.
 
 ## Validation scope
 
-The distribution workflow checks metadata and Compose configuration, starts each package in Linux Docker, verifies health and host counter availability, and checks that seeded speed history and saved settings survive recreation. Store UI installation still needs validation on the target platform; passing these checks does not claim a completed CasaOS, ZimaOS, Runtipi or Synology UI install.
+The distribution workflow checks metadata and Compose configuration, starts each package in Linux Docker, verifies health and host counter availability, and checks that seeded speed history and saved settings survive recreation. Store UI installation still needs validation on the target platform; passing these checks does not claim a completed CasaOS, ZimaOS, Runtipi, Synology or QNAP UI install.
 
 ## TrueNAS SCALE
 
@@ -158,4 +166,3 @@ Independent community distribution does not require a partnership. Synology decl
 ## QNAP
 
 The existing Linux amd64/arm64 image can be used on models supporting Container Station; this is separate from a native official App Center listing. QNAP's developer partner application was submitted on 27 November 2026 and its portal confirmed receipt pending review and approval. QNAP's status email confirms the application is Reviewing. Native QPKG packaging, target-device verification and App Center submission remain pending developer approval. No native SPK/QPKG validation or official listing is claimed.
-

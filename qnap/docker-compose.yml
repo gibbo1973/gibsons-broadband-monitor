@@ -1,0 +1,37 @@
+# Independent community app; not a QNAP product or App Center package.
+# Security reports: https://github.com/gibbo1973/gibsons-broadband-monitor/security/advisories/new
+# Create this dedicated data folder in File Station before creating the application.
+# Change /share/Container if your shared folder has a different location.
+services:
+  gibsons-broadband-monitor:
+    image: gibbo73/gibsons-broadband-monitor:v0.5.2
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      TZ: Europe/London
+      SPEED_INTERVAL_MINUTES: "60"
+      PROBE_INTERVAL_SECONDS: "30"
+      DASHBOARD_PASSWORD: ""  # Trusted LAN only until you set a strong password.
+      # SECRET_KEY: "replace-with-a-long-random-session-secret"
+    volumes:
+      - type: bind
+        source: /share/Container/gibsons-broadband-monitor/data
+        target: /data
+        bind:
+          create_host_path: false
+      # Optional NAS traffic counters: remove this entire mount if QTS/QuTS hero blocks it.
+      - type: bind
+        source: /proc/1/net
+        target: /host/proc/net
+        read_only: true
+        bind:
+          create_host_path: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
