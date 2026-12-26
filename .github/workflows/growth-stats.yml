@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '17 7 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/growth-stats.yml'
+      - 'scripts/collect_growth_stats.py'
+      - 'tests/test_collect_growth_stats.py'
 permissions:
   contents: read
 concurrency:
