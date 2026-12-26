@@ -1,0 +1,73 @@
+name: Sync Docker Hub description
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'dockerhub/README.md'
+      - '.github/workflows/dockerhub-description.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dockerhub-description
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Update and verify repository description
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from pathlib import Path
+
+          # Only send credentials to Docker Hub; never write or log the token.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect())
+          base = "https://hub.docker.com"
+          repo = "/v2/repositories/gibbo73/gibsons-broadband-monitor/"
+          short = "Self-hosted broadband speed tests, outage history and PDF reports. Local data, open source."
+          long = Path("dockerhub/README.md").read_text(encoding="utf-8")
+          assert len(short) <= 100 and len(long) <= 25000
+          username = os.environ.get("DOCKERHUB_USERNAME", "")
+          secret = os.environ.get("DOCKERHUB_TOKEN", "")
+          if username != "gibbo73" or not secret:
+              raise SystemExit("Docker Hub credentials missing or configured for a different namespace.")
+
+          def request(path, method, data=None, token=None):
+              headers = {"Accept": "application/json", "User-Agent": "GBM-listing-sync/1"}
+              if data is not None:
+                  headers["Content-Type"] = "application/json"
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              req = urllib.request.Request(base + path, method=method, headers=headers,
+                           data=json.dumps(data).encode() if data is not None else None)
+              try:
+                  with opener.open(req, timeout=20) as resp:
+                      raw = resp.read()
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as exc:
+                  raise SystemExit(f"Docker Hub {method} returned HTTP {exc.code}; no response body logged.") from None
+              except (OSError, ValueError):
+                  raise SystemExit(f"Docker Hub {method} did not return a usable response.") from None
+
+          token = request("/v2/auth/token", "POST", {"identifier": username, "secret": secret}).get("access_token")
+          if not isinstance(token, str) or not token:
+              raise SystemExit("Docker Hub authentication returned no access token.")
+          # Send only the two description fields: never change tags or visibility.
+          request(repo, "PATCH", {"description": short, "full_description": long}, token)
+          result = request(repo, "GET")
+          if result.get("description") != short or result.get("full_description", "").strip() != long.strip():
+              raise SystemExit("Docker Hub accepted the update but public verification did not match.")
+          print("Verified public Docker Hub short and long descriptions.")
+          PY
