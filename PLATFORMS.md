@@ -2,16 +2,9 @@
 
 ## Docker Hub
 
-The **Docker Hub mirror** workflow copies an existing stable, tested GHCR image without rebuilding it.
-Before the first publish, create a public Docker Hub repository named `gibsons-broadband-monitor`.
-In this GitHub repository, set the Actions variable `DOCKERHUB_USERNAME` to the Docker Hub username and the Actions secret `DOCKERHUB_TOKEN` to a Docker Hub token permitted to push that repository.
-Never put the token in a file, issue or chat. Run **Actions → Docker Hub mirror → Run workflow**, version `v0.4.1`.
-Use `dockerhub/README.md` for the Hub overview and the short description:
+The public [Docker Hub repository](https://hub.docker.com/r/gibbo73/gibsons-broadband-monitor) publishes stable multi-architecture images. As verified on 26 December 2026, tags `v0.5.2` and `latest` point to the same image index supporting amd64 and arm64. Older v0.4.1, v0.5.0 and v0.5.1 remain available. See [installation and update instructions](dockerhub/README.md).
 
-> Self-hosted broadband speed, latency, outage and server network usage monitoring.
-
-Future stable GitHub releases trigger the mirror automatically. GHCR publishing remains independent.
-No Docker Hub listing is implied until the mirror workflow has succeeded and public tags are visible.
+The **Docker Hub mirror** workflow is designed to copy an existing stable GHCR image without rebuilding it. Maintainers configure the Actions variable `DOCKERHUB_USERNAME` and secret `DOCKERHUB_TOKEN`; never include the token in a file, issue or chat. Verify public tags after any future release. GHCR publishing remains independent.
 
 ## CasaOS / ZimaOS
 

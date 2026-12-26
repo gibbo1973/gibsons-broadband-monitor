@@ -2,9 +2,9 @@
 
 **See how your broadband performs over time - including when the connection fails.**
 
-A free, open-source broadband monitor for Unraid, Docker, YunoHost and other self-hosted platforms. Track measured download and upload speeds, review connection outages, and download a report to discuss with your broadband provider. Your history stays on your server; no external account is required.
+A free, open-source broadband monitor for Unraid, Docker, YunoHost and other self-hosted platforms. If your connection slows down or drops out, keep a history of measured speeds and detected outages. On v0.5.0 and later, export a PDF report to discuss with your broadband provider. Your history stays on your server; no external account is required.
 
-[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Install on Synology](synology/README.md) · [Install on TrueNAS](PLATFORMS.md#truenas-scale) · [Install on YunoHost](doc/INSTALL_YUNOHOST.md) · [Install on Umbrel](doc/INSTALL_UMBREL.md) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
+[Install on Unraid](#install-on-unraid-prebuilt-image) · [Install with Docker](#quick-start-with-docker) · [Docker Hub](https://hub.docker.com/r/gibbo73/gibsons-broadband-monitor) · [Install on Synology](synology/README.md) · [Install on TrueNAS](PLATFORMS.md#truenas-scale) · [Install on YunoHost](doc/INSTALL_YUNOHOST.md) · [Install on Umbrel](doc/INSTALL_UMBREL.md) · [Other platforms](PLATFORMS.md) · [Provider reports](#broadband-provider-reports) · [Help & upgrades](#troubleshooting-and-upgrades) · [Unraid support forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/)
 
 [![Gibson's Broadband Monitor dashboard - synthetic demonstration data](assets/demo/overview.png)](https://youtu.be/gEYj44pg4nI)
 
@@ -56,6 +56,8 @@ Open **http://YOUR-SERVER-IP:8765**. The first scheduled speed test starts short
 
 This starts speed testing, outage tracking and provider reports. Optional **Server Network Usage** also needs the read-only Linux host mount described [below](#server-network-usage-v040-beta1). Set a dashboard password and use HTTPS through a trusted reverse proxy before allowing remote access.
 
+Prefer Docker Hub? The verified v0.5.2 image is available as `gibbo73/gibsons-broadband-monitor:v0.5.2` for amd64 and arm64. [Docker Hub installation instructions](dockerhub/README.md).
+
 ## Broadband provider reports
 
 Open **Test history → Provider report** (or **Provider report** in the desktop sidebar), choose a period and report language, then select **Download provider report (PDF)**. The report page follows your dashboard language for English, French, German and Spanish; other dashboard languages fall back to English.
@@ -69,6 +71,8 @@ Open **Test history → Provider report** (or **Provider report** in the desktop
 Reports are generated on your monitor, without a cloud report service. The form and PDFs support English, French, German and Spanish, including localized dates and number formatting. Your provider name, reference and notes stay as entered. Embedded fonts support Western European text; unsupported characters appear as `?`. Review the PDF before sharing it. Missing periods remain unknown, and the report neither proves ISP fault nor establishes compensation entitlement. [Report details](docs/provider-reports.md).
 
 ## What's included
+
+Features below describe the current Docker release; platform packages pinned to older versions may differ.
 
 - Clean responsive navy dashboard, cyan download and mint upload readings, purple ping readings
 - Smooth **monotone curved** time-series charts: no invented peaks, and failed tests break chart lines
@@ -231,6 +235,8 @@ Each connectivity check attempts Google's `generate_204` HTTPS endpoint, then Cl
 The *ping* digital reading comes from the speedtest server and is different from the lightweight HTTPS probe response time. Tests use real traffic; frequent tests can consume a lot of data and temporarily affect other internet users. The recorded performance belongs to the selected third-party test server and can differ from the broadband line's nominal speed.
 
 ## Support and feedback
+
+Have you installed the monitor? Feedback on your platform, setup and provider reporting would help improve it. If you find it useful, a GitHub star helps others discover the project.
 
 For installation help, questions and discussion, visit the [Gibson's Broadband Monitor support topic on the Unraid forum](https://forums.unraid.net/topic/201461-gibsons-broadband-monitor-v050-speed-history-outage-tracking-and-provider-pdf-reports/).
 
